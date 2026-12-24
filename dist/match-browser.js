@@ -3,11 +3,7 @@ import {adaptMatch} from './statsbomb.js';
 // Read the public catalog directly so new open-data releases become available.
 const base='https://raw.githubusercontent.com/hudl/open-data/master/data';
 export async function getData(path,signal){
- const basePath = location.hostname.endsWith('.vercel.app')
-  ? '/api'
-  : '';
-
- const response = await fetch(basePath + path, {signal});
+ const response = await fetch(`${base}/${path}`, {signal});
  if(!response.ok)throw Error(`Data download failed (${response.status}).`);
  const data=await response.json();
  if(!Array.isArray(data))throw Error('Unexpected data format.');
@@ -70,7 +66,8 @@ export function initMatchBrowser(onLoad, api=false){
 }
 
 export async function requestJSON(path, signal) {
- const response = await fetch(path, {signal});
+ const basePath = globalThis.location?.hostname?.endsWith('.vercel.app') ? '/api' : '';
+ const response = await fetch(basePath + path, {signal});
  if (!response.ok) throw Error(`Could not load data (${response.status}).`);
  return response.json();
 }
