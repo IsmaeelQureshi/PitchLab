@@ -14,6 +14,11 @@ function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&am
 function inspect(id){selected=id;render();const s=shots.find(s=>s.id===id);if(s)$('detail').textContent=`${s.minute}′ · ${s.player} · ${s.bodyPart} · ${s.goal?'Goal':'No goal'} · ${expectedGoals(s).toFixed(3)} xG · ${Math.hypot(105-s.x,34-s.y).toFixed(1)} m from goal`;}
 function render(){
  const list=filtered(),{teams,probabilities}=summarize(list),labels=names();
+ $('fixture').textContent=labels.join(' vs ');
+ const averages=teams.map(team=>team.shots?(team.xg/team.shots).toFixed(3):null);
+ $('comparison').textContent=list.length
+   ? 'xG per shot · '+averages.map((value,i)=>value===null?null:labels[i]+' '+value).filter(Boolean).join(' · ')
+   : 'No shots match the current filters.';
  $('minute-label').textContent=$('minute').value+'′';$('score').textContent=teams.map(t=>t.goals).join(' : ');$('count').textContent=`${list.length} shots`;
  $('metrics').innerHTML=[['Expected goals',...teams.map(t=>t.xg.toFixed(2))],['Shots',...teams.map(t=>t.shots)],['Goals',...teams.map(t=>t.goals)]].map(([label,a,b])=>`<div class="metric"><div class="metric-top"><strong>${a}</strong><span>${label}</span><strong>${b}</strong></div><div class="bar"><span style="width:${Number(a)+Number(b)?100*Number(a)/(Number(a)+Number(b)):50}%"></span></div></div>`).join('');
  $('probabilities').innerHTML=[[labels[0],probabilities.homeWin],['Draw',probabilities.draw],[labels[1],probabilities.awayWin]].map(([label,p])=>`<div class="prob-row"><span>${escapeHTML(label)}</span><strong>${(p*100).toFixed(1)}%</strong></div>`).join('');
@@ -37,8 +42,16 @@ $('export').onclick=()=>exportMatch(shots);
 $('minute').value=130;$('message').textContent=sourceMessage;
 render();
 
-const cancelLoad=initMatchBrowser(data=>{
+function showGame(data){
  dataVersion++;activeMatch=data;shots=data.shots.map(s=>({...s}));imported=false;selected=null;
  sourceMessage=`${data.teams.join(' vs ')} · ${data.date} · StatsBomb xG · extra time included, shootout excluded`;
  $('team').value='all';$('minute').value=130;$('message').textContent=sourceMessage;render();
-});
+}
+const api = document.body.dataset.api === 'true';
+const cancelLoad = initMatchBrowser(showGame, api);
+if (api) {
+ import('./leaders.js').then(({init}) => init(data => {
+   cancelLoad();
+   showGame(data);
+ }));
+}

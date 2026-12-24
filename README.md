@@ -1,37 +1,16 @@
-# ⚽ PitchLab
+# PitchLab
 
-*An interactive soccer analytics dashboard with shot maps, expected goals, and chance-based outcome probabilities*
+[Open the dashboard](https://pitch-lab-nu.vercel.app/)
 
-🔗 **Live Demo:** [Hosted on Vercel](https://pitch-lab-nu.vercel.app/)
+Argentina took twice as many shots as France in the 2022 World Cup final (20 to 10), but the teams finished extra time level at 3–3. France averaged 0.227 expected goals per shot, compared with Argentina’s 0.138. The shootout is excluded.
 
-PitchLab lets you browse matches from StatsBomb Open Data, inspect shots on an interactive pitch, and explore the chances behind the score. Choose a competition, season, and match, then click **Analyze match** to see the results.
+Try moving the minute slider to 78, then to 80. Select Mbappé’s two goals in the shot log to compare the chances. The map, totals, and outcome probabilities update together as you filter.
 
-The dashboard uses **StatsBomb’s supplied expected-goals (xG) values**, not a model trained by PitchLab. Outcome probabilities describe what could happen if the selected chances were repeated; they are **not predictions of future matches**.
+Use **Find a match** to load another game from StatsBomb Open Data. Coverage varies by season. Reloading the page restores the final.
 
----
+## Run locally
 
-## 🚀 Features
-
-- Browse available competitions, seasons, and matches from StatsBomb Open Data
-- Explore an interactive, keyboard-accessible shot map with player details and an event log
-- Filter shots by team and minute, with matching score, xG, and probability updates
-- Calculate exact home-win, draw, and away-win probabilities under an independent-shot assumption
-- Import and export shot datasets as JSON, preserving supplied xG values
-- Retry failed match downloads while keeping the current analysis intact
-- Start with a bundled Argentina–France 2022 World Cup final dataset: 30 shots and a 3–3 score, excluding the shootout
-
-## 🛠 Tech Stack
-
-| Component | Technologies |
-| --------- | ------------ |
-| Interface | JavaScript ES modules, HTML, CSS, SVG |
-| Analytics | JavaScript, Poisson-binomial dynamic programming |
-| Match data | StatsBomb Open Data, JSON |
-| Local server | Node.js HTTP server |
-| Hosting configuration | Vercel, static site |
-| Tests | Node.js test runner, GitHub Actions |
-
-## 🖥 Run Locally
+For player and team rankings, follow the [FastAPI and PostgreSQL setup](backend/README.md) and open http://127.0.0.1:8000/. The standalone version below supports match analysis only.
 
 Install **Node.js 20 or later**, then run:
 
@@ -45,7 +24,7 @@ Open [**http://127.0.0.1:4173**](http://127.0.0.1:4173). Press **Ctrl+C** to sto
 
 Serve the app over HTTP; opening `dist/index.html` directly will not load its JavaScript modules correctly.
 
-## 📊 How the Analysis Works
+## How the Analysis Works
 
 Each shot has a scoring probability given by its xG. PitchLab builds a goal-count distribution for each team using Poisson-binomial dynamic programming, then combines the distributions to calculate win, draw, and loss probabilities.
 
@@ -55,7 +34,7 @@ Shots without supplied xG use an educational distance, angle, and body-part heur
 
 Extra-time shots and in-match penalties are included. Penalty shootouts are excluded. Both teams’ shots are displayed attacking toward the right-hand goal.
 
-## 📥 Import and Export
+## Import and Export
 
 Import a JSON array of up to **5,000 shots** in a file no larger than **2 MB**:
 
@@ -78,46 +57,11 @@ Coordinates use a 105 × 68 meter pitch, with every shot attacking toward `(105,
 
 Imported datasets use **Home/Away** team labels. Invalid imports preserve the current analysis, and **Reset filters** keeps the active dataset. **Export JSON** exports the entire active shot dataset, including shots hidden by filters. Imports are processed locally in the browser.
 
-## 📁 Project Structure
+## Tests
 
-```text
-dist/
-  index.html              Dashboard interface
-  style.css               Responsive styles
-  app.js                  Application state and rendering
-  analytics.js            xG, validation, and outcome probabilities
-  match-browser.js        Competition, season, and match loading
-  statsbomb.js            StatsBomb event conversion
-  match-data.js           Bundled World Cup final snapshot
-  export.js               JSON download helper
-  demo.js                 Synthetic test fixture
-  statsbomb-logo.png      Data-provider attribution
-  statsbomb-license.pdf   Original data license
-scripts/
-  fetch-data.mjs          Refresh the bundled snapshot
-  statsbomb-adapter.mjs   Shared adapter re-export
-tests/                    Analytics, adapter, loading, and export tests
-.github/workflows/ci.yml   Automated syntax checks and tests
-server.mjs                Local static server
-vercel.json               Static deployment settings
-```
+Run `npm run build` for syntax checks and tests covering the probability calculations, match loading, and JSON round trips. GitHub Actions runs these checks on pushes and pull requests.
 
-## ✅ Tests
-
-```sh
-npm test
-npm run check
-```
-
-Or run both using the deployment build command:
-
-```sh
-npm run build
-```
-
-GitHub Actions runs syntax checks and tests on pushes and pull requests. Tests cover probability distributions, conservation of probability, empty matches, deterministic outcomes, input validation, coordinate conversion, shootout exclusion, download failures and retries, and JSON export round-trips.
-
-## 📚 Data Source
+## Data Source
 
 Data provided by [**StatsBomb Open Data**](https://github.com/hudl/open-data). The bundled snapshot contains Argentina vs. France on **18 December 2022**, match ID `3869685`, with approximately **2.76–2.27 xG**.
 
