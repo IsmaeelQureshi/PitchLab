@@ -47,7 +47,8 @@ function showGame(data){
  sourceMessage=`${data.teams.join(' vs ')} · ${data.date} · StatsBomb xG · extra time included, shootout excluded`;
  $('team').value='all';$('minute').value=130;$('message').textContent=sourceMessage;render();
 }
-const api = document.body.dataset.api === 'true';
+const api = document.body.dataset.api === 'true'
+  || location.hostname.endsWith('.vercel.app');
 const cancelLoad = initMatchBrowser(showGame, api);
 if (api) {
  import('./leaders.js').then(({init}) => init(data => {
