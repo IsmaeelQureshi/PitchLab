@@ -4,7 +4,7 @@ import {initMatchBrowser} from './match-browser.js';
 import {matchData} from './match-data.js';
 let activeMatch=matchData;
 const demo=matchData.shots;
-let sourceMessage='FIFA World Cup final  ·  18 December 2022';
+let sourceMessage='FIFA World Cup final, 18 December 2022';
 const $=id=>document.getElementById(id);
 let shots=demo.map(s=>({...s})),selected=null,imported=false;
 let dataVersion=0;
@@ -18,13 +18,13 @@ $('find').onclick = () => $('library').showModal();
 $('library').addEventListener('close', () => cancelLoad());
 const filtered=()=>shots.filter(s=>($('team').value==='all'||s.team===$('team').value)&&s.minute<=Number($('minute').value));
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function inspect(id){selected=id;render();const s=shots.find(s=>s.id===id);if(s)$('detail').textContent=`${s.minute}′ · ${s.player} · ${s.bodyPart} · ${s.goal?'Goal':'No goal'} · ${expectedGoals(s).toFixed(3)} xG · ${Math.hypot(105-s.x,34-s.y).toFixed(1)} m from goal`;}
+function inspect(id){selected=id;render();const s=shots.find(s=>s.id===id);if(s)$('detail').textContent=`${s.minute}′  ${s.player} (${s.bodyPart}), ${s.goal?'Goal':'No goal'} / ${expectedGoals(s).toFixed(3)} xG / ${Math.hypot(105-s.x,34-s.y).toFixed(1)} m from goal`;}
 function render(){
  const list=filtered(),{teams,probabilities}=summarize(list),labels=names();
  $('fixture').setAttribute('aria-label', labels.join(' vs '));
  const averages=teams.map(team=>team.shots?(team.xg/team.shots).toFixed(3):null);
  $('comparison').textContent=list.length
-   ? 'xG per shot · '+averages.map((value,i)=>value===null?null:labels[i]+' '+value).filter(Boolean).join(' · ')
+   ? 'xG per shot: '+averages.map((value,i)=>value===null?null:labels[i]+' '+value).filter(Boolean).join(' / ')
    : 'No shots match the current filters.';
  $('minute-label').textContent=$('minute').value===$('minute').max?'Full match':$('minute').value+'′';$('score').textContent=teams.map(t=>t.goals).join('–');$('count').textContent=`${list.length} shots`;
  $('metrics').innerHTML=[['Expected goals',...teams.map(t=>t.xg.toFixed(2))],['Shots',...teams.map(t=>t.shots)],['Goals',...teams.map(t=>t.goals)]].map(([label,a,b])=>`<div class="metric"><div class="metric-top"><strong>${a}</strong><span>${label}</span><strong>${b}</strong></div><div class="bar"><span style="width:${Number(a)+Number(b)?100*Number(a)/(Number(a)+Number(b)):50}%"></span></div></div>`).join('');
@@ -49,14 +49,14 @@ function render(){
    }
    el.textContent = [...goals].map(([name,mins]) =>
      (displayNames.get(name) || name) + '\u00a0' + mins.sort((a,b)=>a-b).map(m=>m+'′').join(', ')
-   ).join(' · ');
+   ).join(' / ');
  });
  document.querySelectorAll('.team h2').forEach((el,i)=>el.textContent=labels[i]);$('team').options[1].text=labels[0];$('team').options[2].text=labels[1];
  document.querySelector('.legend').innerHTML=`<i></i> ${escapeHTML(labels[0])} <i class="away-dot"></i> ${escapeHTML(labels[1])}`;
 }
 $('team').onchange=render;$('minute').oninput=render;
 $('reset').onclick=()=>{dataVersion++;cancelLoad();selected=null;$('team').value='all';$('minute').value=130;render();};
-$('import').onchange=async e=>{const file=e.target.files[0];if(!file)return;const version=++dataVersion;cancelLoad();try{if(file.size>2_000_000)throw Error('File exceeds the 2 MB limit.');const next=validateShots(JSON.parse(await file.text()));if(version!==dataVersion)return;shots=next;imported=true;selected=null;$('team').value='all';$('minute').value=130;$('message').textContent=`Imported ${shots.length} shots · processed locally · supplied xG where available, heuristic fallback otherwise`;render();}catch(error){if(version!==dataVersion)return;$('message').textContent=`Import failed: ${error.message} Your current match was preserved.`;}finally{e.target.value='';}};
+$('import').onchange=async e=>{const file=e.target.files[0];if(!file)return;const version=++dataVersion;cancelLoad();try{if(file.size>2_000_000)throw Error('File exceeds the 2 MB limit.');const next=validateShots(JSON.parse(await file.text()));if(version!==dataVersion)return;shots=next;imported=true;selected=null;$('team').value='all';$('minute').value=130;$('message').textContent=`Imported ${shots.length} shots locally. Missing xG values are estimated.`;render();}catch(error){if(version!==dataVersion)return;$('message').textContent=`Import failed: ${error.message} Your current match was preserved.`;}finally{e.target.value='';}};
 $('export').onclick=()=>exportMatch(shots);
 $('minute').value=130;$('message').textContent=sourceMessage;
 render();
@@ -64,7 +64,7 @@ render();
 function showGame(data){
  if ($('library').open) $('library').close();
  dataVersion++;activeMatch=data;shots=data.shots.map(s=>({...s}));imported=false;selected=null;
- sourceMessage=`StatsBomb Open Data · ${data.date}`;
+ sourceMessage=`StatsBomb Open Data, ${data.date}`;
  $('team').value='all';$('minute').value=130;$('message').textContent=sourceMessage;render();
 }
 const api = document.body.dataset.api === 'true'

@@ -85,7 +85,7 @@ export function init(showGame) {
       $('previous').disabled = !offset;
       $('next').disabled = rows.length <= size;
       $('list-status').textContent = rows.length
-        ? `Showing ${start+1}–${start+Math.min(size,rows.length)}` + (selected ? ' · Select a fixture to open its shot map.' : '')
+        ? `Showing ${start+1}–${start+Math.min(size,rows.length)}` + (selected ? '. Select a fixture to open its shot map.' : '')
         : 'No results. Try another name.';
     } catch (error) {
       if (current.signal.aborted) return;
