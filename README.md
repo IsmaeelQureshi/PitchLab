@@ -1,18 +1,34 @@
 # PitchLab
 
-[Open the dashboard](https://pitch-lab-nu.vercel.app/)
+[Open PitchLab](https://pitch-lab-nu.vercel.app/) · [API reference](https://pitchlab-lxnw.onrender.com/docs) · [Backend setup](backend/README.md)
 
-Argentina took twice as many shots as France in the 2022 World Cup final (20 to 10), but the teams finished extra time level at 3–3. France averaged 0.227 expected goals per shot, compared with Argentina’s 0.138. The shootout is excluded.
+PitchLab lets you trace a player or team's shooting record down to individual chances. Search the rankings, open a fixture, and select any shot to see who took it, where it came from, and how likely it was to go in.
 
-Try moving the minute slider to 78, then to 80. Select Mbappé’s two goals in the shot log to compare the chances. The map, totals, and outcome probabilities update together as you filter.
+## Explore a match
 
-Use **Find a match** to load another game from StatsBomb Open Data. Coverage varies by season. Reloading the page restores the final.
+Argentina took 20 shots to France’s 10 in the 2022 World Cup final. France created better chances on average, with 0.227 expected goals (xG) per shot against Argentina’s 0.138.
+
+Open the match report and move the minute slider from **78 to 80** to see how Mbappé’s two goals changed the game. The shot map, score, and probabilities update together. Use **Change match** to browse by competition and season.
+
+In **Players** or **Teams**, rank by matches, goals, shots, xG, xG per shot, or conversion rate. Select a name for match history, then a fixture for its shot map.
+
+## Data and methods
+
+The local PostgreSQL snapshot contains **100,864 shots from 3,961 matches** across 24 competitions, with 9,912 players and 354 teams. Coverage varies by season. Rankings reflect imported matches only.
+
+PitchLab uses each shot’s StatsBomb xG as its scoring probability. A dynamic programming algorithm calculates the probability of each possible goal total for both teams, then combines the totals to get win, draw, and loss probabilities. These describe replays of the selected chances assuming independent shots. Rebounds and changing tactics can violate that assumption.
+
+The score counts goals recorded as shots, including extra time and in-match penalties. It excludes shootouts and separately recorded own goals. Both teams attack to the right on the map.
+
+## Architecture
+
+- **Frontend** — JavaScript and SVG render the report and recalculate it in the browser. Vercel forwards requests under `/api` to FastAPI on Render.
+- **Backend** — Eight FastAPI endpoints serve the catalog, match data, rankings, and histories. PostgreSQL on Neon stores the data and computes rankings with SQL.
+- **Import pipeline** — A six-worker Python importer downloads StatsBomb events, validates team IDs, and saves each match in one transaction. Interrupted imports resume by skipping stored match IDs.
 
 ## Run locally
 
-For player and team rankings, follow the [FastAPI and PostgreSQL setup](backend/README.md) and open http://127.0.0.1:8000/. The standalone version below supports match analysis only.
-
-Install **Node.js 20 or later**, then run:
+With Node.js 20 or later, run the standalone match explorer without installing npm dependencies.
 
 ```sh
 git clone https://github.com/IsmaeelQureshi/PitchLab.git
@@ -20,57 +36,23 @@ cd PitchLab
 npm start
 ```
 
-Open [**http://127.0.0.1:4173**](http://127.0.0.1:4173). Press **Ctrl+C** to stop the server. No `npm install` is needed because the project has no external npm dependencies.
+Open [localhost:4173](http://127.0.0.1:4173/). For rankings and histories, follow the [FastAPI, PostgreSQL, and bulk import instructions](backend/README.md).
 
-Serve the app over HTTP; opening `dist/index.html` directly will not load its JavaScript modules correctly.
+Run `npm run build` for JavaScript syntax checks and tests. With the Python environment and database running, use `.venv/bin/python -m unittest discover -s backend` for backend tests.
 
-## How the Analysis Works
+<details>
+<summary>Import and export shot data</summary>
 
-Each shot has a scoring probability given by its xG. PitchLab builds a goal-count distribution for each team using Poisson-binomial dynamic programming, then combines the distributions to calculate win, draw, and loss probabilities.
-
-This calculation is exact **under the assumption that shots are independent**. Rebounds and game-state effects can violate that assumption. The score, metrics, and probabilities reflect the currently selected shots, which may represent only part of a match.
-
-Shots without supplied xG use an educational distance, angle, and body-part heuristic. Its coefficients are hand-selected, not trained or calibrated.
-
-Extra-time shots and in-match penalties are included. Penalty shootouts are excluded. Both teams’ shots are displayed attacking toward the right-hand goal.
-
-## Import and Export
-
-Import a JSON array of up to **5,000 shots** in a file no larger than **2 MB**:
+**Export JSON** saves all shots in the active match, including hidden shots. **Import JSON** reads a local array of up to 5,000 shots (2 MB). Example file
 
 ```json
-[
-  {
-    "x": 96,
-    "y": 35,
-    "minute": 21,
-    "team": "home",
-    "player": "A. Morgan",
-    "bodyPart": "foot",
-    "goal": true,
-    "xg": 0.35
-  }
-]
+[{"x":96,"y":35,"minute":21,"team":"home","player":"A. Morgan","bodyPart":"foot","goal":true,"xg":0.35}]
 ```
 
-Coordinates use a 105 × 68 meter pitch, with every shot attacking toward `(105, 34)`. Required fields are `x`, `y`, `minute`, `team`, `player`, `bodyPart`, and `goal`. Teams must be `home` or `away`; body parts must be `foot`, `head`, or `other`; minutes must be between 0 and 130. Optional `xg` must be between 0 and 1.
+Use a 105 × 68 m pitch attacking toward (105, 34), minutes 0–130, teams `home` or `away`, and body parts `foot`, `head`, or `other`. Only `xg` is optional. If omitted, PitchLab uses an uncalibrated estimate based on distance, angle, and body part.
 
-Imported datasets use **Home/Away** team labels. Invalid imports preserve the current analysis, and **Reset filters** keeps the active dataset. **Export JSON** exports the entire active shot dataset, including shots hidden by filters. Imports are processed locally in the browser.
+</details>
 
-## Tests
+## Credits
 
-Run `npm run build` for syntax checks and tests covering the probability calculations, match loading, and JSON round trips. GitHub Actions runs these checks on pushes and pull requests.
-
-## Data Source
-
-Data provided by [**StatsBomb Open Data**](https://github.com/hudl/open-data). The bundled snapshot contains Argentina vs. France on **18 December 2022**, match ID `3869685`, with approximately **2.76–2.27 xG**.
-
-To rebuild the bundled snapshot from its pinned upstream revision:
-
-```sh
-npm run data:refresh
-```
-
-This command requires internet access. The generated snapshot records its source URL, revision, and retrieval timestamp. Match browsing uses the public catalog separately, so available matches can change as StatsBomb updates the dataset.
-
-StatsBomb’s logo and [original data license](dist/statsbomb-license.pdf) are included. Keep the attribution and license when hosting or sharing the project. The data license applies separately from the application code.
+Data provided by [StatsBomb Open Data](https://github.com/hudl/open-data). Keep the StatsBomb logo, attribution, and [data license](dist/statsbomb-license.pdf) when sharing the project. Run `npm run data:refresh` to rebuild the bundled final from its pinned source.
