@@ -93,6 +93,7 @@ def get_shots(match_id: int, team: Literal["home", "away"] | None = None):
         shots = [shot for shot in shots if shot["team"] == team]
 
     return {
+        **{key: match[key] for key in ("competition", "date") if key in match},
         "match_id": match_id,
         "teams": match["teams"],
         "count": len(shots),

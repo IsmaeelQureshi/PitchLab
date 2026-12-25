@@ -8,9 +8,9 @@ PitchLab lets you trace a player or team's shooting record down to individual ch
 
 Argentina took 20 shots to France’s 10 in the 2022 World Cup final. France created better chances on average, with 0.227 expected goals (xG) per shot against Argentina’s 0.138.
 
-Open the match report and move the minute slider from **78 to 80** to see how Mbappé’s two goals changed the game. The shot map, score, and probabilities update together. Use **Change match** to browse by competition and season.
+Open the match report and move the minute slider from **78 to 80** to see how Mbappé’s two goals changed the game. The shot map, score, cumulative xG chart, and probabilities update together. Select a time on the chart to move the slider. Use **Select match** to browse by competition and season.
 
-In **Players** or **Teams**, rank by matches, goals, shots, xG, xG per shot, or conversion rate. Select a name for match history, then a fixture for its shot map.
+In **Players** or **Teams**, rank by matches, goals, shots, xG, xG per shot, or conversion rate. Filter by competition and season, sort a column, or check two names to compare their totals. Select a name for match history, then a fixture for its shot map. On phones, use **Rank by** to change the visible metric.
 
 ## Data and methods
 

@@ -13,11 +13,11 @@
 <a class="brand" href="./">
 PitchLab</a>
 <nav hidden id="views" aria-label="Explore">
-<button aria-pressed="true" data-view="game">Match</button>
+<button aria-pressed="true" data-view="game">Matches</button>
 <button aria-pressed="false" data-view="players">Players</button>
 <button aria-pressed="false" data-view="teams">Teams</button>
 </nav>
-<a class="edition" href="#method">Model notes</a>
+
 </header>
 <main>
 
@@ -25,10 +25,12 @@ PitchLab</a>
 <button hidden id="back-list">← Rankings</button>
 <h1 id="list-title">
 </h1>
-<p>Totals cover imported StatsBomb matches only. Select a name for match history.</p>
+<p id="scope-label"></p>
 <form id="lookup">
 <input type="search" id="search-name" aria-label="Search by name" maxlength="100">
-<label for="order">Rank by</label>
+<select aria-label="Competition" id="league"><option value="">All competitions</option></select>
+<select aria-label="Season" id="year" disabled><option value="">All seasons</option></select>
+<label for="order" class="mobile-sort">Rank by</label>
 <select id="order" aria-label="Rank by">
 <option value="goals">Goals</option>
 <option value="shots">Shots</option>
@@ -39,6 +41,7 @@ PitchLab</a>
 </select>
 <button class="primary">Search</button>
 </form>
+<section id="compare" hidden aria-label="Comparison"></section>
 <p role="status" id="list-status">
 </p>
 <div class="table-scroll">
@@ -56,12 +59,12 @@ PitchLab</a>
 </section>
 <div id="game">
 <div class="top">
-<h1>Match report</h1>
+<h1>Match analysis</h1>
 <div class="actions">
-<label class="button">Import JSON<input id="import" type="file" accept=".json,application/json">
+<details id="files"><summary>Match data</summary><div><label class="button">Import JSON<input id="import" type="file" accept=".json,application/json">
 </label>
-<button id="export">Export JSON</button>
-<button class="primary" id="find">Change match</button>
+<button id="export">Export JSON</button></div></details>
+<button class="primary" id="find">Select match</button>
 </div>
 </div>
 <dialog id="library" aria-labelledby="browse-title">
@@ -69,9 +72,9 @@ PitchLab</a>
 <button aria-label="Close">×</button>
 </form>
 <section class="panel match-browser" aria-labelledby="browse-title">
-<div class="eyebrow">STATSBOMB OPEN DATA</div>
-<h2 id="browse-title">Find a match</h2>
-<p>Explore the matches available in the open dataset. Coverage varies by competition and season.</p>
+
+<h2 id="browse-title">Select match</h2>
+
 <div class="match-controls">
 <label for="competition">Competition<select id="competition" disabled>
 <option>Loading competitions…</option>
@@ -130,36 +133,39 @@ PitchLab</a>
 <option value="away">France</option>
 </select>
 </label>
-<label>Through minute <output id="minute-label">130′</output>
+<label>Match time <output id="minute-label">130′</output>
 <input id="minute" type="range" min="0" max="130" value="130">
 </label>
-<button id="reset">Reset filters</button>
+<button id="reset">Reset</button>
 </div>
-<div class="pitch-wrap">
-<svg id="pitch" viewBox="0 0 105 68" role="group" aria-label="Interactive shot map. Both teams attack right.">
+<div class="scrub"><button id="earlier" aria-label="Previous minute">−1′</button><button data-minute="45">45′</button><button data-minute="90">90′</button><button data-minute="130">Full time</button><button id="later" aria-label="Next minute">+1′</button></div>
+<div class="pitch-wrap"><output hidden id="tip"></output>
+<svg id="pitch" viewBox="-2 -1 109 70" role="group" aria-label="Interactive shot map. Both teams attack right.">
 <defs>
 <pattern id="grass" width="21" height="68" patternUnits="userSpaceOnUse">
-<rect width="10.5" height="68" fill="#ffffff" opacity=".025"/>
+<rect width="10.5" height="68" fill="#ffffff" opacity=".19"/>
 </pattern>
 </defs>
 <rect width="105" height="68" fill="url(#grass)"/>
 <g class="lines">
-<rect x="1" y="1" width="103" height="66"/>
-<path d="M52.5 1V67M1 14H17.5V54H1M104 14H87.5V54H104M1 25H6.5V43H1M104 25H98.5V43H104"/>
-<circle cx="52.5" cy="34" r="9.15"/>
-<circle cx="52.5" cy="34" r=".5"/>
-<path d="M87.5 26.69a9.15 9.15 0 0 0 0 14.62M17.5 26.69a9.15 9.15 0 0 1 0 14.62"/>
-<circle cx="93" cy="34" r=".35"/><circle cx="12" cy="34" r=".35"/>
+<rect width="105" height="68"/>
+<path d="M52.5 0V68 M0 13.84H16.5V54.16H0 M105 13.84H88.5V54.16H105
+M0 24.84H5.5V43.16H0 M105 24.84H99.5V43.16H105
+M0 30.34H-1.8V37.66H0 M105 30.34H106.8V37.66H105
+M88.5 26.69a9.15 9.15 0 0 0 0 14.62 M16.5 26.69a9.15 9.15 0 0 1 0 14.62
+M1 0A1 1 0 0 1 0 1M104 0A1 1 0 0 0 105 1M0 67A1 1 0 0 1 1 68M104 68A1 1 0 0 1 105 67"/>
+<circle cx="52.5" cy="34" r="9.15"/><circle cx="52.5" cy="34" r=".35"/>
+<circle cx="94" cy="34" r=".35"/><circle cx="11" cy="34" r=".35"/>
 </g>
 <g id="shots">
 </g>
 </svg>
 </div>
 <div class="map-footer">
-<span>Larger circles mean higher xG. Filled circles show goals.</span>
-<span>Attacking right →</span>
+<span class="key">xG <i></i>0.1 <i></i>0.3 <i></i>0.6 <b></b>Goal</span>
+<span title="Both teams attack right" aria-label="Both teams attack right">⟶</span>
 </div>
-<div id="detail" class="detail" aria-live="polite">Select a shot to see the player, distance and xG.</div>
+<div id="detail" class="detail" aria-live="polite">Select a shot for details</div>
 </section>
 <aside>
 <section class="panel">
@@ -170,13 +176,17 @@ PitchLab</a>
 </p>
 </section>
 <section class="panel probability">
-<h2>Win probabilities</h2>
+<h2>Outcome probabilities</h2>
 <div id="probabilities">
 </div>
-<p>If each selected shot were replayed independently using its xG.</p>
+<p>Based on the selected chances.</p>
 </section>
 </aside>
 </div>
+<section class="panel progression">
+<div class="panel-heading"><h2>xG progression</h2><span id="progress-label"></span></div>
+<svg id="progress" role="img" aria-label="Cumulative expected goals by minute"></svg>
+</section>
 <section class="panel events">
 <div class="panel-heading">
 <div>
@@ -204,8 +214,8 @@ PitchLab</a>
 </section>
 </div>
 <details class="method" id="method">
-<summary>Model notes & data format</summary>
-<p>A shot worth 0.20 xG has an estimated 20% chance of scoring. Matches from the catalog use StatsBomb’s supplied expected-goals values. Extra-time shots and in-match penalties are included; the penalty shootout is excluded. The score reflects the selected shots. Win probabilities assume independent shots and are not forecasts. Custom imports without xg use the original untrained distance/angle/body-part heuristic.</p>
+<summary>Methodology</summary>
+<p>A shot worth 0.20 xG has an estimated 20% chance of scoring. Matches from the catalog use StatsBomb’s supplied expected-goals values. Extra-time shots and in-match penalties are included. Penalty shootouts are excluded. The score reflects the selected shots. Outcome probabilities assume independent shots and are not forecasts. If an imported shot has no xG value, PitchLab estimates it using distance to goal, shooting angle, and the body part used. This formula has not been calibrated against match data.</p>
 <p>Import a JSON array (up to 5,000 shots, 2 MB). Required fields: x (0–105 meters), y (0–68 meters), minute (0–130), team (home/away), player (text), bodyPart (foot/head/other), goal (boolean). Normalize every shot to attack the goal at x=105, y=34. Imported teams use the Home/Away labels. Optional xg must be between 0 and 1. Export this match to see an example.</p>
 </details>
 <div class="attribution">

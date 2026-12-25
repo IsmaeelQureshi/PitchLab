@@ -59,3 +59,26 @@ class TeamRankingTests(TestCase):
                 self.assertEqual([r[sort] for r in rows[:2]], [0.1,0.1])
                 self.assertEqual([r["shots"] for r in rows[:2]], [1,1])
                 self.assertEqual([r["matches"] for r in rows[:2]], [2,2])
+
+    def test_filtered_ranking_and_history(self):
+        self.db.execute("""
+            ALTER TABLE pg_temp.shots ADD COLUMN id serial;
+            CREATE TEMP TABLE fixtures(match_id integer, competition_id integer,
+                                       season_id integer, played_on date);
+            INSERT INTO pg_temp.fixtures VALUES
+                (10,1,5,'2020-01-01'),(11,2,5,'2020-02-02'),(12,1,6,'2021-01-01');
+            CREATE TEMP TABLE players(id integer, name text);
+            INSERT INTO pg_temp.players VALUES (20,'Lee'),(21,'John'),(22,'Alex');
+        """)
+        for kind, entity in (("teams",1), ("players",20)):
+            for sort in get_args(analytics.Sort):
+                for ascending in (True,False):
+                    rows = analytics.query(kind,competition_id=1,season_id=5,sort=sort,ascending=ascending)
+                    self.assertEqual(len(rows),2)
+                    self.assertEqual(sum(r['shots'] for r in rows),1)
+                    self.assertTrue(all(r['matches']==1 for r in rows))
+                    if sort=='shots':
+                        self.assertEqual(rows[0]['shots'],int(not ascending))
+            history = analytics.query(kind,entity_id=entity,competition_id=1,season_id=6)
+            self.assertEqual([row['match_id'] for row in history],[12])
+            self.assertEqual(analytics.query(kind,competition_id=2,season_id=6),[])

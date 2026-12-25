@@ -45,7 +45,9 @@ def save(match_id, game):
 
 def read(match_id):
     with connect() as db:
-        row = db.execute("""SELECT h.name AS home, a.name AS away FROM matches m
+        row = db.execute("""SELECT h.name AS home, a.name AS away, f.played_on AS date,
+            f.metadata->'competition'->>'competition_name' AS competition FROM matches m
+            LEFT JOIN fixtures f ON f.match_id=m.id
             JOIN teams h ON h.id=m.home_id JOIN teams a ON a.id=m.away_id
             WHERE m.id=%s""", (match_id,)).fetchone()
         if not row:
@@ -56,7 +58,7 @@ def read(match_id):
             FROM shots s JOIN appearances a USING (match_id, player_id)
             JOIN players p ON p.id=s.player_id JOIN matches m ON m.id=s.match_id
             WHERE s.match_id=%s ORDER BY s.id""", (match_id,)).fetchall()
-        return {"teams": [row["home"], row["away"]], "shots": shots}
+        return {"date": row["date"], "competition": row["competition"], "teams": [row["home"], row["away"]], "shots": shots}
 
 
 if __name__ == "__main__":
