@@ -1,0 +1,2778 @@
+{
+  "base": "fa0e98bdf28cd619bc07af5d2d0623235adf67c9",
+  "teams": 354,
+  "cases": [
+    {
+      "sort": "goals",
+      "q": "",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "goals",
+      "q": "",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "  ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "  ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "  ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "  ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "goals",
+      "q": "  ",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "  ",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "a",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "a",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "a",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "a",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "goals",
+      "q": "a",
+      "limit": 25,
+      "offset": 273,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "a",
+      "limit": 16,
+      "offset": 275,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "  aRgEnTiNa ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "goals",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "  aRgEnTiNa ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "goals",
+      "q": "  aRgEnTiNa ",
+      "limit": 25,
+      "offset": 2,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 4,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "United",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "United",
+      "limit": 16,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "goals",
+      "q": "United",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "United",
+      "limit": 100,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "goals",
+      "q": "United",
+      "limit": 25,
+      "offset": 8,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "United",
+      "limit": 16,
+      "offset": 10,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "é",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "é",
+      "limit": 16,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "goals",
+      "q": "é",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "é",
+      "limit": 100,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "goals",
+      "q": "é",
+      "limit": 25,
+      "offset": 5,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "é",
+      "limit": 16,
+      "offset": 7,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "women",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "women",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "women",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "women",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "goals",
+      "q": "women",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "women",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "%",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "%",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "%",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "%",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "%",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "%",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "_",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "_",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "_",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "_",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "_",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "_",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "'",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "'",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "'",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "goals",
+      "q": "'",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "goals",
+      "q": "'",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "goals",
+      "q": "'",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "zz-no-match",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "zz-no-match",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "zz-no-match",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "goals",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "shots",
+      "q": "",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "  ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "  ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "  ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "  ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "shots",
+      "q": "  ",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "  ",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "a",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "a",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "a",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "a",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "shots",
+      "q": "a",
+      "limit": 25,
+      "offset": 273,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "a",
+      "limit": 16,
+      "offset": 275,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "  aRgEnTiNa ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "shots",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "  aRgEnTiNa ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "shots",
+      "q": "  aRgEnTiNa ",
+      "limit": 25,
+      "offset": 2,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 4,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "United",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "United",
+      "limit": 16,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "shots",
+      "q": "United",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "United",
+      "limit": 100,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "shots",
+      "q": "United",
+      "limit": 25,
+      "offset": 8,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "United",
+      "limit": 16,
+      "offset": 10,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "é",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "é",
+      "limit": 16,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "shots",
+      "q": "é",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "é",
+      "limit": 100,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "shots",
+      "q": "é",
+      "limit": 25,
+      "offset": 5,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "é",
+      "limit": 16,
+      "offset": 7,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "women",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "women",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "women",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "women",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "shots",
+      "q": "women",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "women",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "%",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "%",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "%",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "%",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "%",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "%",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "_",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "_",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "_",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "_",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "_",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "_",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "'",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "'",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "'",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "shots",
+      "q": "'",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "shots",
+      "q": "'",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "shots",
+      "q": "'",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "zz-no-match",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "zz-no-match",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "zz-no-match",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "shots",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "xg",
+      "q": "",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "  ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "  ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "  ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "  ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "xg",
+      "q": "  ",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "  ",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "a",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "a",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "a",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "a",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "xg",
+      "q": "a",
+      "limit": 25,
+      "offset": 273,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "a",
+      "limit": 16,
+      "offset": 275,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "  aRgEnTiNa ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "xg",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "  aRgEnTiNa ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "xg",
+      "q": "  aRgEnTiNa ",
+      "limit": 25,
+      "offset": 2,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 4,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "United",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "United",
+      "limit": 16,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "xg",
+      "q": "United",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "United",
+      "limit": 100,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "xg",
+      "q": "United",
+      "limit": 25,
+      "offset": 8,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "United",
+      "limit": 16,
+      "offset": 10,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "é",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "é",
+      "limit": 16,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "xg",
+      "q": "é",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "é",
+      "limit": 100,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "xg",
+      "q": "é",
+      "limit": 25,
+      "offset": 5,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "é",
+      "limit": 16,
+      "offset": 7,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "women",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "women",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "women",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "women",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "xg",
+      "q": "women",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "women",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "%",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "%",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "%",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "%",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "%",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "%",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "_",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "_",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "_",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "_",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "_",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "_",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "'",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "'",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "'",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg",
+      "q": "'",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "xg",
+      "q": "'",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "xg",
+      "q": "'",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "zz-no-match",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "zz-no-match",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "zz-no-match",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "matches",
+      "q": "",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "  ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "  ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "  ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "  ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "matches",
+      "q": "  ",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "  ",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "a",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "a",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "a",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "a",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "matches",
+      "q": "a",
+      "limit": 25,
+      "offset": 273,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "a",
+      "limit": 16,
+      "offset": 275,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "  aRgEnTiNa ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "matches",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "  aRgEnTiNa ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "matches",
+      "q": "  aRgEnTiNa ",
+      "limit": 25,
+      "offset": 2,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 4,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "United",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "United",
+      "limit": 16,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "matches",
+      "q": "United",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "United",
+      "limit": 100,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "matches",
+      "q": "United",
+      "limit": 25,
+      "offset": 8,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "United",
+      "limit": 16,
+      "offset": 10,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "é",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "é",
+      "limit": 16,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "matches",
+      "q": "é",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "é",
+      "limit": 100,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "matches",
+      "q": "é",
+      "limit": 25,
+      "offset": 5,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "é",
+      "limit": 16,
+      "offset": 7,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "women",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "women",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "women",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "women",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "matches",
+      "q": "women",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "women",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "%",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "%",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "%",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "%",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "%",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "%",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "_",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "_",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "_",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "_",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "_",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "_",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "'",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "'",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "'",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "matches",
+      "q": "'",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "matches",
+      "q": "'",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "matches",
+      "q": "'",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "zz-no-match",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "zz-no-match",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "zz-no-match",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "matches",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  ",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  ",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "a",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "a",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "a",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "a",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "a",
+      "limit": 25,
+      "offset": 273,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "a",
+      "limit": 16,
+      "offset": 275,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  aRgEnTiNa ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  aRgEnTiNa ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  aRgEnTiNa ",
+      "limit": 25,
+      "offset": 2,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 4,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "United",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "United",
+      "limit": 16,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "United",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "United",
+      "limit": 100,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "United",
+      "limit": 25,
+      "offset": 8,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "United",
+      "limit": 16,
+      "offset": 10,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "é",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "é",
+      "limit": 16,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "é",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "é",
+      "limit": 100,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "é",
+      "limit": 25,
+      "offset": 5,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "é",
+      "limit": 16,
+      "offset": 7,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "women",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "women",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "women",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "women",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "women",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "women",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "%",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "%",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "%",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "%",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "%",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "%",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "_",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "_",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "_",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "_",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "_",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "_",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "'",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "'",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "'",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "'",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "'",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "'",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "zz-no-match",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "zz-no-match",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "zz-no-match",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "conversion_pct",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  ",
+      "limit": 25,
+      "offset": 353,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  ",
+      "limit": 16,
+      "offset": 355,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "a",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "a",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "a",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "a",
+      "limit": 100,
+      "offset": 0,
+      "returned": 100
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "a",
+      "limit": 25,
+      "offset": 273,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "a",
+      "limit": 16,
+      "offset": 275,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  aRgEnTiNa ",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  aRgEnTiNa ",
+      "limit": 100,
+      "offset": 0,
+      "returned": 3
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  aRgEnTiNa ",
+      "limit": 25,
+      "offset": 2,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "  aRgEnTiNa ",
+      "limit": 16,
+      "offset": 4,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "United",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "United",
+      "limit": 16,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "United",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "United",
+      "limit": 100,
+      "offset": 0,
+      "returned": 9
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "United",
+      "limit": 25,
+      "offset": 8,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "United",
+      "limit": 16,
+      "offset": 10,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "é",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "é",
+      "limit": 16,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "é",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "é",
+      "limit": 100,
+      "offset": 0,
+      "returned": 6
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "é",
+      "limit": 25,
+      "offset": 5,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "é",
+      "limit": 16,
+      "offset": 7,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "women",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "women",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "women",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "women",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "women",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "women",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "%",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "%",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "%",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "%",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "%",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "%",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "_",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "_",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "_",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "_",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "_",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "_",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "'",
+      "limit": 1,
+      "offset": 0,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "'",
+      "limit": 16,
+      "offset": 0,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "'",
+      "limit": 16,
+      "offset": 15,
+      "returned": 16
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "'",
+      "limit": 100,
+      "offset": 0,
+      "returned": 37
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "'",
+      "limit": 25,
+      "offset": 36,
+      "returned": 1
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "'",
+      "limit": 16,
+      "offset": 38,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "zz-no-match",
+      "limit": 1,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 15,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "zz-no-match",
+      "limit": 100,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "zz-no-match",
+      "limit": 25,
+      "offset": 0,
+      "returned": 0
+    },
+    {
+      "sort": "xg_per_shot",
+      "q": "zz-no-match",
+      "limit": 16,
+      "offset": 1,
+      "returned": 0
+    }
+  ]
+}

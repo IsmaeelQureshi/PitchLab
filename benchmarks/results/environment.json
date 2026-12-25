@@ -1,0 +1,47 @@
+{
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "cpu_count": 8,
+  "python": "3.12.4",
+  "node": "v24.24.0",
+  "commit": "fa0e98bdf28cd619bc07af5d2d0623235adf67c9",
+  "packages": {
+    "pgserver": "0.1.4",
+    "psycopg": "3.3.11",
+    "uvicorn": "0.58.0",
+    "fastapi": "0.168.4",
+    "httpx": "0.29.0",
+    "coverage": "7.18.0"
+  },
+  "postgres": "PostgreSQL 16.2 on aarch64-apple-darwin23.5.0, compiled by Apple clang version 15.0.0 (clang-1500.0.40.1), 64-bit",
+  "settings": {
+    "fsync": "on",
+    "jit": "on",
+    "max_parallel_workers_per_gather": "2",
+    "shared_buffers": "16384",
+    "synchronous_commit": "on",
+    "work_mem": "4096"
+  },
+  "routes": [
+    "/competitions",
+    "/competitions/{competition_id}/seasons/{season_id}/matches",
+    "/matches/{match_id}/shots",
+    "/matches/{match_id}/summary",
+    "/players",
+    "/players/{entity_id}/matches",
+    "/teams",
+    "/teams/{entity_id}/matches"
+  ],
+  "utc": "2026-12-25T05:09:29Z",
+  "cpu": "Apple M1",
+  "ram": "8589934592",
+  "rows": {
+    "appearances": 113660,
+    "fixtures": 3961,
+    "matches": 3961,
+    "players": 9912,
+    "shots": 100864,
+    "teams": 354
+  },
+  "competitions": 24,
+  "season_pairs": 80
+}

@@ -31,9 +31,46 @@ METRICS = """
 """
 
 
-def query(kind, *, q="", sort="goals", limit=25, offset=0, entity_id=None):
+# Count fixtures separately so teams with no shots still appear. Sort on
+# unrounded values and only round the displayed metrics, as in METRICS.
+def team_rankings_sql(sort: Sort) -> str:
+    order = {
+        "goals": "goals", "shots": "shots", "matches": "p.matches",
+        "xg": "coalesce(s.total_xg, 0)", "xg_per_shot": "s.mean_xg",
+        "conversion_pct": "s.conversion",
+    }[sort]
+    return f"""
+        WITH played AS (
+            SELECT team_id, count(*) AS matches
+            FROM (SELECT home_id AS team_id FROM matches
+                  UNION ALL SELECT away_id FROM matches) sides
+            GROUP BY team_id
+        ), totals AS (
+            SELECT a.team_id, count(*) AS shots,
+                   count(*) FILTER (WHERE s.goal) AS goals,
+                   sum(s.xg) AS total_xg, avg(s.xg) AS mean_xg,
+                   count(*) FILTER (WHERE s.goal)::numeric / count(*) AS conversion,
+                   round(100.0 * count(*) FILTER (WHERE s.goal) / count(*), 2)::float8 AS conversion_pct
+            FROM shots s JOIN appearances a USING (match_id, player_id)
+            GROUP BY a.team_id
+        )
+        SELECT t.id, t.name, p.matches, coalesce(s.shots, 0) AS shots,
+               coalesce(s.goals, 0) AS goals,
+               round(coalesce(s.total_xg, 0)::numeric, 2)::float8 AS xg,
+               round(s.mean_xg::numeric, 3)::float8 AS xg_per_shot,
+               s.conversion_pct
+        FROM teams t JOIN played p ON p.team_id = t.id
+        LEFT JOIN totals s ON s.team_id = t.id
+        WHERE strpos(lower(t.name), lower(%s)) > 0
+        ORDER BY {order} DESC NULLS LAST, t.name, t.id LIMIT %s OFFSET %s
+    """
+
+
+def analytics_sql(kind, sort, history):
+    if kind == "teams" and not history:
+        return team_rankings_sql(sort)
+
     # Only fixed SQL fragments enter the query. All user values are bound.
-    history = entity_id is not None
     if history:
         columns = """b.match_id, f.played_on, t.name AS team, o.name AS opponent,
                      b.team_id = m.home_id AS home"""
@@ -45,7 +82,6 @@ def query(kind, *, q="", sort="goals", limit=25, offset=0, entity_id=None):
         where = "b.id = %s"
         group = ", b.match_id, f.played_on, t.name, o.name, b.team_id, m.home_id"
         order = "f.played_on DESC NULLS LAST, b.match_id DESC"
-        value = entity_id
     else:
         columns = "count(DISTINCT b.match_id) AS matches"
         joins = ""
@@ -55,9 +91,8 @@ def query(kind, *, q="", sort="goals", limit=25, offset=0, entity_id=None):
                  "xg": "coalesce(sum(s.xg), 0)", "xg_per_shot": "avg(s.xg)",
                  "conversion_pct": "count(*) FILTER (WHERE s.goal)::numeric / nullif(count(s.id), 0)"}[sort]
         order += " DESC NULLS LAST, b.name, b.id"
-        value = q.strip()
 
-    sql = f"""
+    return f"""
         SELECT b.id, b.name, {columns}, {METRICS}
         FROM ({SOURCES[kind]}) b
         LEFT JOIN shots s ON s.match_id = b.match_id AND s.player_id = b.player_id
@@ -66,6 +101,12 @@ def query(kind, *, q="", sort="goals", limit=25, offset=0, entity_id=None):
         GROUP BY b.id, b.name{group}
         ORDER BY {order} LIMIT %s OFFSET %s
     """
+
+
+def query(kind, *, q="", sort="goals", limit=25, offset=0, entity_id=None):
+    history = entity_id is not None
+    value = entity_id if history else q.strip()
+    sql = analytics_sql(kind, sort, history)
     if not database.enabled():
         raise HTTPException(503, "Match database unavailable")
     try:

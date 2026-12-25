@@ -1,0 +1,39 @@
+✔ exact distribution matches two fair Bernoulli trials (2.496875ms)
+✔ empty game is always a draw (0.232125ms)
+✔ certain goal wins against zero chances (0.088709ms)
+✔ probability mass is conserved and symmetric for identical teams (0.100125ms)
+✔ closer central shots have higher xG; headers are penalized (0.104959ms)
+✔ xG finite and bounded over whole pitch including goal posts (1.715541ms)
+✔ validation rejects corrupt inputs without mutating existing data (0.785125ms)
+✔ invalid probabilities rejected (0.195875ms)
+✔ demo totals agree with event log (0.769417ms)
+✔ export produces valid JSON, preserves xG and results, and initiates a download (5.07925ms)
+✔ catalog loader handles upstream failure and invalid payloads (2.264625ms)
+✔ catalog loader forwards cancellation and returns published records (0.296542ms)
+✔ failed event download preserves analysis and retry loads the match (2.957833ms)
+✔ World Cup final has 30 shots and a 3–3 score excluding shootout (2.725958ms)
+✔ source xG survives export/import including zero (0.324667ms)
+✔ adapter scales coordinates and excludes penalty shootout (0.608917ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.587209
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------
+ℹ file              | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------
+ℹ dist              |        |          |         | 
+ℹ  analytics.js     | 100.00 |   100.00 |  100.00 | 
+ℹ  demo.js          | 100.00 |   100.00 |  100.00 | 
+ℹ  export.js        | 100.00 |   100.00 |  100.00 | 
+ℹ  match-browser.js |  93.15 |    59.09 |   79.17 | 69-73
+ℹ  match-data.js    | 100.00 |   100.00 |  100.00 | 
+ℹ  statsbomb.js     | 100.00 |    57.14 |  100.00 | 
+ℹ ------------------------------------------------------------------
+ℹ all files         |  98.96 |    79.00 |   88.64 | 
+ℹ ------------------------------------------------------------------
+ℹ end of coverage report
