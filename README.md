@@ -26,6 +26,11 @@ The score counts goals recorded as shots, including extra time and in-match pena
 - **Backend** — Eight FastAPI endpoints serve the catalog, match data, rankings, and histories. PostgreSQL on Neon stores the data and computes rankings with SQL.
 - **Import pipeline** — A six-worker Python importer downloads StatsBomb events, validates team IDs, and saves each match in one transaction. Interrupted imports resume by skipping stored match IDs.
 
+## Performance
+
+- [Team rankings](LEADERBOARD.md) — Aggregating shots by team before joining match totals cut median response time for the default rankings page from **660 ms to 31 ms** (95.3%) in a local single-client benchmark. All 396 comparisons across sorting, search, and pagination passed.
+- [Scoring probabilities](BENCHMARKS.md) — For 22 shots, dynamic programming computed the goal distribution in **0.36 µs** per call locally. Enumerating all 4,194,304 outcomes took 54.85 ms. The probabilities agreed within 10⁻¹⁰.
+
 ## Run locally
 
 With Node.js 20 or later, run the standalone match explorer without installing npm dependencies.
