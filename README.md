@@ -8,8 +8,6 @@ Compare players and teams, open a match, and see where each shot came from and h
 
 **Try the 2022 World Cup final.** Move the slider from minute 78 to 80 to see how Mbappé’s two goals brought France level with Argentina.
 
----
-
 ## 🚀 Key Features
 
 - **Shot maps** — Select a shot to see the player, minute, outcome, and expected goals (xG).
@@ -19,23 +17,15 @@ Compare players and teams, open a match, and see where each shot came from and h
 
 Scores exclude penalty shootouts and own goals recorded separately from shots.
 
----
-
 ## 🛠 Tech Stack
 
-**Backend**
-- Python, FastAPI, and Uvicorn for eight REST endpoints
-- PostgreSQL and Psycopg for match storage and rankings
-- HTTPX and six Python worker threads for importing StatsBomb events
-
-**Frontend**
-- HTML, CSS, and JavaScript for the dashboard
-- SVG for interactive shot maps and charts
-- Node.js and GitHub Actions for automated checks
-
-## 🌐 Deployment
-
-Vercel serves the frontend and forwards `/api` requests to FastAPI on Render. Neon hosts PostgreSQL.
+| Component | Technologies |
+|---|---|
+| Frontend | JavaScript, HTML, CSS, SVG |
+| Backend | Python, FastAPI, Uvicorn |
+| Database | PostgreSQL, Psycopg |
+| Testing & CI | Node.js, GitHub Actions |
+| Deployment | Vercel (frontend), Render (API), Neon (database) |
 
 ## 📊 Performance
 
@@ -45,8 +35,6 @@ The benchmark dataset contains 100,864 shots from 3,961 matches across 24 compet
 |---|---:|---:|
 | Team rankings, first page, one client | 660 ms | 31 ms |
 | Goal distribution for 22 shots | 54.85 ms | 0.356 µs |
-
----
 
 ## 🖥 Local Development Setup
 
@@ -61,7 +49,5 @@ python3 -m venv .venv
 Open PitchLab at `localhost:8000`. Match analysis works without a database. For rankings and match histories, follow the setup steps in `backend/README.md`.
 
 Run `npm run build` with Node.js 20+ for frontend checks. With PostgreSQL running, use `.venv/bin/python -m unittest discover -s tests/backend` for backend tests.
-
----
 
 Data provided by StatsBomb Open Data. Keep the StatsBomb logo, attribution, and data license when sharing the project.
