@@ -13,8 +13,10 @@ Local medians on an Apple M1 with PostgreSQL 16 and Node.js 24.
 
 ## Reproduce
 
-Use a fresh checkout with commit `fa0e98bd` in its history and a running, populated local database. From the project root, run the following to replace the five saved results.
+Use the project virtual environment, Node.js 20+, Docker Compose and a checkout with commit `fa0e98bd` in its history. Import matches into Docker first (see README). The runner copies the six tables into a temporary PostgreSQL instance and replaces the five saved results.
 
 ```sh
+.venv/bin/python -m pip install pgserver==0.1.4
+docker compose up -d --wait db
 .venv/bin/python benchmarks/run.py verify compare dp
 ```

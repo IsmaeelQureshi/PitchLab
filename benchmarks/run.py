@@ -44,10 +44,18 @@ def sandbox():
         try:
             url = f"host={tmp} user=pitchlab dbname=postgres"
             os.environ["PITCHLAB_DATABASE_URL"] = url
-            with psycopg.connect(host=str(ROOT/".pgdata"),dbname="postgres",user="pitchlab",
-                                 options="-c default_transaction_read_only=on") as src, psycopg.connect(url) as dest:
-                migrate.transfer(src,dest)
+            # One consistent snapshot, without exposing the Compose database port.
+            snapshot = Path(tmp) / "pitchlab.dump"
+            with snapshot.open("wb") as dump:
+                sp.run(["docker", "compose", "-f", ROOT/"compose.yaml", "exec", "-T", "db",
+                        "pg_dump", "-U", "pitchlab", "-Fc",
+                        *(f"--table=public.{t}" for t in migrate.TABLES), "pitchlab"],
+                       cwd=ROOT, stdout=dump, check=True)
+            sp.run([BIN/"pg_restore", "--no-owner", "--no-privileges", "--exit-on-error",
+                    "-d", url, snapshot], check=True)
             with psycopg.connect(url,autocommit=True,prepare_threshold=None) as db:
+                if not db.execute("SELECT EXISTS (SELECT FROM shots)").fetchone()[0]:
+                    raise ValueError("Import matches into Docker before benchmarking")
                 db.execute("ANALYZE")
                 yield db
         finally:
