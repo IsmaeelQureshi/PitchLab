@@ -1,24 +1,22 @@
 """Run from repo root. No production URLs or database overrides accepted."""
+import argparse
 import os
 import sys
 from pathlib import Path
 import contextlib
 import json
 import platform
-import random
 import subprocess as sp
 import tempfile
 import time
 from importlib.metadata import version
 from importlib.util import find_spec
-from time import perf_counter as clock
-from unittest.mock import patch
 
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend import migrate, database, analytics, main
+from backend import migrate, main
 
 OUT = ROOT / "benchmarks/results"
 BIN = Path(find_spec("pgserver").origin).parent / "pginstall/bin"
@@ -59,7 +57,7 @@ def sandbox():
 def metadata(db):
     info = dict(platform=platform.platform(), cpu_count=os.cpu_count(), python=platform.python_version(),
                 node=output("node","-v"), commit=output("git","rev-parse","HEAD"),
-                packages={k:version(k) for k in ["pgserver","psycopg","uvicorn","fastapi","httpx","coverage"]},
+                packages={k:version(k) for k in ["pgserver","psycopg","uvicorn","fastapi","httpx"]},
                 postgres=db.execute("select version()").fetchone()[0],
                 settings=dict(db.execute("select name,setting from pg_settings where name in ('shared_buffers','work_mem','jit','fsync','synchronous_commit','max_parallel_workers_per_gather')")),
                 routes=sorted(main.app.openapi()["paths"]), utc=time.strftime("%FT%TZ",time.gmtime()))
@@ -72,97 +70,19 @@ def metadata(db):
     save("environment", info)
 
 
-def tests():
-    os.environ["COVERAGE_FILE"]=str(OUT.parent/".coverage")
-    py=[sys.executable,"-m","coverage"]
-    with open(OUT/"python.txt","w") as f:
-        sp.run(py+["run","--source=backend","--omit=*/test_*.py","-m","unittest","discover","-s","tests/backend","-v"],stdout=f,stderr=sp.STDOUT,check=True)
-    log=OUT/"python.txt"
-    log.write_text(log.read_text().replace(str(ROOT), "."))
-    sp.run(py+["report"],check=True)
-    sp.run(py+["json","-o",OUT/"coverage.json"],check=True)
-    with open(OUT/"node.txt","w") as f:
-        sp.run(["node","--experimental-test-coverage","--test-coverage-include=frontend/*.js","--test"],stdout=f,stderr=sp.STDOUT,check=True)
-
-
-def queries(db):
-    # Capture SQL from the real handlers, including bound parameters.
-    from rankings import original
-    baseline=original()
-    captured={}
-    class Recorder:
-        def execute(self,sql,args=()):
-            captured[name]=(sql,args)
-            return self
-        def fetchone(self):
-            return None
-        def fetchall(self):
-            return []
-    with patch.object(database,"connect",lambda:contextlib.nullcontext(Recorder())):
-        for name,kind,q,offset in [('players','players','',0),('teams','teams','',0),
-                                    ('filter','players','messi',0),('page','players','',7500)]:
-            baseline.query(kind,q=q,limit=16,offset=offset)
-        name='match'
-        database.read(3869685)
-        name='shots'
-        with patch.object(Recorder,'fetchone',return_value=dict(home="A",away="B")):
-            database.read(3869685)
-        name='season'
-        with patch.object(main.statsbomb,'fetch',return_value=[]):
-            main.matches(43,106)
-    captured["player_filter"]=("SELECT match_id,id,xg FROM shots WHERE player_id=%s ORDER BY match_id,id",(5503,))
-    db.execute("CREATE SCHEMA heap")
-    for t in migrate.TABLES:
-        db.execute(f"CREATE TABLE heap.{t} AS TABLE public.{t}")
-        db.execute(f"ANALYZE heap.{t}")
-    plans={}
-    timings=[]
-    rng=random.Random(42)
-    for name,(sql,args) in captured.items():
-        print('SQL',name,flush=True)
-        plans[name]=dict(sql=sql,params=args)
-        reference=None
-        for schema in ["heap","public"]:
-            db.execute("SET search_path TO "+schema)
-            rows=db.execute(sql,args).fetchall()
-            values=sorted(map(str,rows))
-            if reference is not None:
-                assert reference==values, name
-            reference=values
-            plans[name][schema]=db.execute("EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) "+sql,args).fetchone()[0][0]
-        for rep in range(21):
-            for schema in rng.sample(["heap","public"],2):
-                db.execute("SET search_path TO "+schema)
-                start=clock()
-                rows=db.execute(sql,args).fetchall()
-                timings.append(dict(query=name,indexed=schema=="public",rep=rep,rows=len(rows),ms=(clock()-start)*1000))
-        save("sql",timings)
-        save("plans",plans)
-    db.execute("SET search_path TO public")
-
-
-if __name__=="__main__":
-    with sandbox() as db:
-        if not sys.argv[1:] or not (OUT/"environment.json").exists():
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phases", nargs="*", metavar="verify|compare|dp")
+    phases = parser.parse_args().phases or ["verify", "compare", "dp"]
+    if set(phases) - {"verify", "compare", "dp"}:
+        parser.error("Choose verify, compare or dp")
+    if "verify" in phases or "compare" in phases:
+        from rankings import check, compare
+        with sandbox() as db:
             metadata(db)
-        for phase in sys.argv[1:] or ["tests","sql","candidate","api","ingest","dp","verify","compare"]:
-            print(phase,flush=True)
-            if phase=="verify":
-                from rankings import check
-                check(db,save)
-            elif phase=="compare":
-                from rankings import compare
-                compare(db,save)
-            elif phase=="tests": tests()
-            elif phase=="sql": queries(db)
-            elif phase=="candidate":
-                from candidate import measure
-                measure(db,save)
-            elif phase=="api":
-                from service import measure
-                measure(save,baseline=True)
-            elif phase=="ingest":
-                from replay import measure
-                measure(db,save)
-            elif phase=="dp": sp.run(["node","benchmarks/dp.mjs"],check=True)
-            else: raise ValueError(phase)
+            if "verify" in phases:
+                check(db, save)
+            if "compare" in phases:
+                compare(save)
+    if "dp" in phases:
+        sp.run(["node", ROOT / "benchmarks/dp.mjs"], check=True)

@@ -1,2 +1,11 @@
 cache/
 .coverage*
+
+# Track only the measurements used by the published benchmark report.
+/results/*
+!/results/api_before.json
+!/results/api_after.json
+!/results/dp.json
+!/results/environment.json
+!/results/equivalence.json
+/local-archive/

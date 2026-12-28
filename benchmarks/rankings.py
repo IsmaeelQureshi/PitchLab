@@ -1,12 +1,9 @@
 """Compare against the exact pre-change handler, using the isolated cluster."""
-import contextlib
-import json
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import get_args
-from unittest.mock import patch
-from backend import main, analytics, database
+from backend import main, analytics
 
 BASE = "fa0e98bdf28cd619bc07af5d2d0623235adf67c9"
 
@@ -46,24 +43,7 @@ def check(db,save):
     save("equivalence",dict(base=BASE,teams=len(old),cases=cases))
 
 
-def compare(db,save):
-    from service import measure,routes
-    previous=original()
-    for variant,fn in [('before',previous.query),('after',analytics.query)]:
-        print(variant,flush=True)
-        with patch.object(analytics,'query',fn):
-            save("plan_"+variant,plan(db,fn))
-        measure(lambda _,data:save("api_"+variant,data), baseline=variant=="before",
-                paths=routes if variant=="after" else [routes[5]])
-
-
-def plan(db,fn):
-    class Capture:
-        def execute(self,sql,args):
-            self.plan=db.execute("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) "+sql,args).fetchone()[0]
-            return self
-        def fetchall(self): return []
-    c=Capture()
-    with patch.object(database,'connect',lambda:contextlib.nullcontext(c)):
-        fn('teams',limit=16)
-    return c.plan
+def compare(save):
+    from service import measure
+    for variant in ("before", "after"):
+        save("api_" + variant, measure(variant))
