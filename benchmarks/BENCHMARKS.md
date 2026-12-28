@@ -187,15 +187,3 @@ Keep baseline commit fa0e98bd available in local Git history. Use a fresh checko
 ## Limitations
 
 The full snapshot is local and excluded from Git. Reimporting the changing upstream catalog can change counts and query plans. The replay subset is pinned. The algorithm uses one vector per size. JIT state, scheduling, thermal effects, cache state, connection costs, data skew and planner statistics can affect timings. No CPU pinning, public-network timing, browser load test or production database access. Five replay trials and 20 SQL samples give limited tail precision. These measurements support local comparisons only.
-
-
-## Potential résumé bullets
-
-Use these only for work you can explain and attribute accurately. The prototype figures below reflect SQL-only measurements. The indexing, worker and algorithm comparisons benchmark existing implementation choices.
-
-- Prototyped a PostgreSQL leaderboard rewrite that reduced median query time **95.9%** (656.07 to 26.70 ms) by aggregating shots and fixtures separately, matching all 354 team records.
-- Measured **2.75×** faster ingestion with six Python workers versus sequential processing by replaying 12 matches with 75 ms of simulated HTTP delay per file.
-- Verified **96.2% lower median shot lookup latency** (10.90 to 0.42 ms) by comparing indexed and heap schemas over 100,864 shots with EXPLAIN ANALYZE.
-- Validated a dynamic program against all **4,194,304 binary outcomes** for 22 shots, measuring 0.356 µs per distribution versus 54.85 ms for enumeration, with maximum absolute bin error 8.4e-15 across six sizes.
-- Measured **672 requests/s at 7.32 ms p95** on the local match-summary route using four clients in a 1,152-request test spanning 8 endpoints and three concurrency levels.
-- Extended automated tests from **24 to 29** by adding catalog fallback and validation cases, covering all eight data endpoints with functional checks.

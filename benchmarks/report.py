@@ -216,16 +216,4 @@ overview=f"""
 
 """
 lines[0]=lines[0].replace('## Scope and environment',overview+'## Scope and environment')
-add(f"""
-## Potential résumé bullets
-
-Use these only for work you can explain and attribute accurately. The prototype figures below reflect SQL-only measurements. The indexing, worker and algorithm comparisons benchmark existing implementation choices.
-
-- Prototyped a PostgreSQL leaderboard rewrite that reduced median query time **{pct(t0,t1):.1f}%** ({t0:.2f} to {t1:.2f} ms) by aggregating shots and fixtures separately, matching all {c['all_equal']} team records.
-- Measured **{serial/parallel:.2f}×** faster ingestion with six Python workers versus sequential processing by replaying {ing[0]['matches']} matches with 75 ms of simulated HTTP delay per file.
-- Verified **{pct(lookup,idx):.1f}% lower median shot lookup latency** ({lookup:.2f} to {idx:.2f} ms) by comparing indexed and heap schemas over {rows['shots']:,} shots with EXPLAIN ANALYZE.
-- Validated a dynamic program against all **{2**22:,} binary outcomes** for 22 shots, measuring {d1*1000:.3f} µs per distribution versus {d0:.2f} ms for enumeration, with maximum absolute bin error {maxerr:.2g} across six sizes.
-- Measured **{rps4:.0f} requests/s at {p954:.2f} ms p95** on the local match-summary route using four clients in a {total:,}-request test spanning {len(paths)} endpoints and three concurrency levels.
-- Extended automated tests from **24 to {pycount+jscount}** by adding catalog fallback and validation cases, covering all eight data endpoints with functional checks.
-""")
 (out.parent/'BENCHMARKS.md').write_text('\n'.join(lines))
