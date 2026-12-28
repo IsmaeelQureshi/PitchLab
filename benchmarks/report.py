@@ -18,7 +18,7 @@ def pct(a,b):
     return 100*(1-b/a)
 
 def link(name):
-    return f'[{name}](benchmarks/results/{name})'
+    return f'[{name}](results/{name})'
 
 lines=[]
 add=lines.append
@@ -102,7 +102,7 @@ add(f"""
 
 The indexed team plan repeatedly probes shots by player while the heap plan uses a hash join. The indexed name filter also joins shots before narrowing the player set. Selective lookups benefit from indexes, but aggregate rankings can regress.
 
-The [candidate SQL](benchmarks/team.sql) counts home and away fixtures separately from the shot aggregation, retaining zero-shot teams. The original and candidate returned **identical ordered results for {c['all_equal']} teams** on this snapshot. On a fresh indexed copy, the default first 16 rows took **{a[0]:.2f} → {b[0]:.2f} ms median ({pct(a[0],b[0]):.1f}% reduction, {a[0]/b[0]:.2f}×)** and **{a[1]:.2f} → {b[1]:.2f} ms p95**. One warm-up pair then 20 randomized pairs. See {link('candidate.json')}. The later backend implementation extends this prototype to all six sorts. See [HTTP results](LEADERBOARD.md).
+The [candidate SQL](team.sql) counts home and away fixtures separately from the shot aggregation, retaining zero-shot teams. The original and candidate returned **identical ordered results for {c['all_equal']} teams** on this snapshot. On a fresh indexed copy, the default first 16 rows took **{a[0]:.2f} → {b[0]:.2f} ms median ({pct(a[0],b[0]):.1f}% reduction, {a[0]/b[0]:.2f}×)** and **{a[1]:.2f} → {b[1]:.2f} ms p95**. One warm-up pair then 20 randomized pairs. See {link('candidate.json')}. The later backend implementation extends this prototype to all six sorts. See [HTTP results](LEADERBOARD.md).
 
 ## Probability algorithm
 
@@ -164,7 +164,7 @@ for f,v in list(cov['files'].items())+[('Total',cov)]:
     add(f"| {f} | {s['num_statements']} | {s['covered_lines']} | {s['percent_covered']:.1f}% |")
 nodepct = ' / '.join(re.findall(r'[0-9.]+', next(line for line in jslog.splitlines() if 'all files' in line)))
 add(f"""
-Node line / branch / function coverage among loaded dist modules: {nodepct} percent. This includes data fixtures and excludes unloaded app.js and leaders.js. It is not overall frontend coverage. Tests cover probability math, JSON round trips, coordinate conversion, shootout exclusion and catalog retries. Gaps include browser rendering, production routing, migration and full ingestion orchestration. Benchmark execution is outside test coverage.
+Node line / branch / function coverage among loaded frontend modules: {nodepct} percent. This includes data fixtures and excludes unloaded app.js and leaders.js. It is not overall frontend coverage. Tests cover probability math, JSON round trips, coordinate conversion, shootout exclusion and catalog retries. Gaps include browser rendering, production routing, migration and full ingestion orchestration. Benchmark execution is outside test coverage.
 
 ## Reproduce
 
@@ -228,4 +228,4 @@ Use these only for work you can explain and attribute accurately. The prototype 
 - Measured **{rps4:.0f} requests/s at {p954:.2f} ms p95** on the local match-summary route using four clients in a {total:,}-request test spanning {len(paths)} endpoints and three concurrency levels.
 - Extended automated tests from **24 to {pycount+jscount}** by adding catalog fallback and validation cases, covering all eight data endpoints with functional checks.
 """)
-(root/'BENCHMARKS.md').write_text('\n'.join(lines))
+(out.parent/'BENCHMARKS.md').write_text('\n'.join(lines))

@@ -76,13 +76,13 @@ def tests():
     os.environ["COVERAGE_FILE"]=str(OUT.parent/".coverage")
     py=[sys.executable,"-m","coverage"]
     with open(OUT/"python.txt","w") as f:
-        sp.run(py+["run","--source=backend","--omit=*/test_*.py","-m","unittest","discover","-s","backend","-v"],stdout=f,stderr=sp.STDOUT,check=True)
+        sp.run(py+["run","--source=backend","--omit=*/test_*.py","-m","unittest","discover","-s","tests/backend","-v"],stdout=f,stderr=sp.STDOUT,check=True)
     log=OUT/"python.txt"
     log.write_text(log.read_text().replace(str(ROOT), "."))
     sp.run(py+["report"],check=True)
     sp.run(py+["json","-o",OUT/"coverage.json"],check=True)
     with open(OUT/"node.txt","w") as f:
-        sp.run(["node","--experimental-test-coverage","--test-coverage-include=dist/*.js","--test"],stdout=f,stderr=sp.STDOUT,check=True)
+        sp.run(["node","--experimental-test-coverage","--test-coverage-include=frontend/*.js","--test"],stdout=f,stderr=sp.STDOUT,check=True)
 
 
 def queries(db):

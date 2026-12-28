@@ -28,8 +28,8 @@ The score counts goals recorded as shots, including extra time and in-match pena
 
 ## Performance
 
-- [Team rankings](LEADERBOARD.md) — Aggregating shots by team before joining match totals cut median response time for the default rankings page from **660 ms to 31 ms** (95.3%) in a local single-client benchmark. All 396 comparisons across sorting, search, and pagination passed.
-- [Scoring probabilities](BENCHMARKS.md) — For 22 shots, dynamic programming computed the goal distribution in **0.36 µs** per call locally. Enumerating all 4,194,304 outcomes took 54.85 ms. The probabilities agreed within 10⁻¹⁰.
+- [Team rankings](benchmarks/LEADERBOARD.md) — Aggregating shots by team before joining match totals cut median response time for the default rankings page from **660 ms to 31 ms** (95.3%) in a local single-client benchmark. All 396 comparisons across sorting, search, and pagination passed.
+- [Scoring probabilities](benchmarks/BENCHMARKS.md) — For 22 shots, dynamic programming computed the goal distribution in **0.36 µs** per call locally. Enumerating all 4,194,304 outcomes took 54.85 ms. The probabilities agreed within 10⁻¹⁰.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ python3 -m venv .venv
 
 Open [PitchLab](http://127.0.0.1:8000/) or the [API docs](http://127.0.0.1:8000/docs). Match analysis works without a database. For rankings and histories, follow the [PostgreSQL and bulk import instructions](backend/README.md).
 
-With Node.js 20 or later, run `npm run build` for JavaScript syntax checks and tests. With the Python environment and database running, use `.venv/bin/python -m unittest discover -s backend` for backend tests.
+With Node.js 20 or later, run `npm run build` for JavaScript syntax checks and tests. With the Python environment and database running, use `.venv/bin/python -m unittest discover -s tests/backend` for backend tests.
 
 <details>
 <summary>Import and export shot data</summary>
@@ -62,4 +62,4 @@ Use a 105 × 68 m pitch attacking toward (105, 34), minutes 0–130, teams `home
 
 ## Credits
 
-Data provided by [StatsBomb Open Data](https://github.com/hudl/open-data). Keep the StatsBomb logo, attribution, and [data license](dist/statsbomb-license.pdf) when sharing the project. Run `npm run data:refresh` to rebuild the bundled final from its pinned source.
+Data provided by [StatsBomb Open Data](https://github.com/hudl/open-data). Keep the StatsBomb logo, attribution, and [data license](frontend/assets/statsbomb-license.pdf) when sharing the project. Run `npm run data:refresh` to rebuild the bundled final from its pinned source.

@@ -7,7 +7,7 @@
   "scripts": {
     "build": "npm run check && npm test",
     "test": "node --test",
-    "check": "node --check dist/app.js && node --check dist/leaders.js && node --check dist/analytics.js && node --check dist/statsbomb.js && node --check dist/match-browser.js && node --check dist/export.js && node --check scripts/fetch-data.mjs",
+    "check": "node --check frontend/app.js && node --check frontend/leaders.js && node --check frontend/analytics.js && node --check frontend/statsbomb.js && node --check frontend/match-browser.js && node --check frontend/export.js && node --check scripts/fetch-data.mjs",
     "data:refresh": "node scripts/fetch-data.mjs"
   },
   "engines": {

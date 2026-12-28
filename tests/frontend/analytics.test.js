@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {expectedGoals,goalDistribution,outcomes,validateShots,summarize} from '../dist/analytics.js';import {demo} from './fixtures/demo.js';
+import {expectedGoals,goalDistribution,outcomes,validateShots,summarize} from '../../frontend/analytics.js';import {demo} from './fixtures/demo.js';
 test('exact distribution matches two fair Bernoulli trials',()=>assert.deepEqual(goalDistribution([.5,.5]),[.25,.5,.25]));
 test('empty game is always a draw',()=>assert.deepEqual(outcomes([],[]),{homeWin:0,draw:1,awayWin:0}));
 test('certain goal wins against zero chances',()=>assert.deepEqual(outcomes([1],[0]),{homeWin:1,draw:0,awayWin:0}));

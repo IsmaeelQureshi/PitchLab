@@ -1,6 +1,6 @@
 import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {goalDistribution} from '../dist/analytics.js';
+import {goalDistribution} from '../frontend/analytics.js';
 
 // Visit every binary outcome once, sharing prefix products but never merging states.
 function enumerate(shots) {

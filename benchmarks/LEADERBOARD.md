@@ -1,6 +1,6 @@
 # Integrated team leaderboard
 
-The [backend](backend/analytics.py) counts home and away fixtures separately, groups shots by team, then joins those totals to the teams that played. It retains teams with no shots, preserves null rates, and uses unrounded rates and xG for ordering. Player rankings and match histories retain their existing SQL.
+The [backend](../backend/analytics.py) counts home and away fixtures separately, groups shots by team, then joins those totals to the teams that played. It retains teams with no shots, preserves null rates, and uses unrounded rates and xG for ordering. Player rankings and match histories retain their existing SQL.
 
 ## Local HTTP comparison
 
@@ -33,7 +33,7 @@ Each cell lists median ms / p95 ms / requests per second for 48 measured request
 
 Three fresh-process launches to the first match summary response had median latency 315.58 ms. Baseline startup includes benchmark code injection, so it is excluded from the speedup calculation.
 
-[Baseline HTTP](benchmarks/results/api_before.json) • [Updated HTTP](benchmarks/results/api_after.json) • [Equivalence cases](benchmarks/results/equivalence.json) • [Original plan](benchmarks/results/plan_before.json) • [New plan](benchmarks/results/plan_after.json)
+[Baseline HTTP](results/api_before.json) • [Updated HTTP](results/api_after.json) • [Equivalence cases](results/equivalence.json) • [Original plan](results/plan_before.json) • [New plan](results/plan_after.json)
 
 ## Reproduce
 

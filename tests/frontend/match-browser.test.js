@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getCompetitions,requestJSON} from '../dist/match-browser.js';
+import {getCompetitions,requestJSON} from '../../frontend/match-browser.js';
 
 const records=[{competition_id:1,season_id:2,season_name:'2024',competition_name:'Cup'}];
 const reply=data=>({ok:true,json:async()=>data});
@@ -35,7 +35,7 @@ test('individual API requests keep their cancellation signal',async t=>{
 });
 
 test('failed event download preserves analysis and retry loads the match',async t=>{
- const {initMatchBrowser}=await import('../dist/match-browser.js?picker');
+ const {initMatchBrowser}=await import('../../frontend/match-browser.js?picker');
  const elements=new Map();
  for(const id of ['competition','season','match','load-match','retry-catalog','catalog-status'])elements.set(id,{value:'',replaceChildren(...items){this.items=items;this.value='';}});
  globalThis.document={body:{dataset:{}},getElementById:id=>elements.get(id)};

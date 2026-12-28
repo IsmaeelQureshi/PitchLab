@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {exportMatch} from '../dist/export.js';
-import {matchData} from '../dist/match-data.js';
-import {validateShots,summarize} from '../dist/analytics.js';
+import {exportMatch} from '../../frontend/export.js';
+import {matchData} from '../../frontend/match-data.js';
+import {validateShots,summarize} from '../../frontend/analytics.js';
 
 test('export produces valid JSON, preserves xG and results, and initiates a download',async t=>{
  let attached=false,clicked=false,removed=false,revoked=false,exported;

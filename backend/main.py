@@ -9,13 +9,15 @@ from fastapi.staticfiles import StaticFiles
 import psycopg
 from backend import analytics, database, statsbomb
 
+FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
+
 app = FastAPI(title="PitchLab API")
 app.include_router(analytics.router)
 
 
 def load_match():
     # The frontend snapshot wraps a JSON object in a JavaScript export.
-    path = Path(__file__).resolve().parents[1] / "dist" / "match-data.js"
+    path = FRONTEND / "match-data.js"
     source = path.read_text(encoding="utf-8")
     payload = source.split("export const matchData = ", 1)[1]
     return json.loads(payload.strip().removesuffix(";"))
@@ -101,15 +103,12 @@ def get_shots(match_id: int, team: Literal["home", "away"] | None = None):
     }
 
 
-DIST = Path(__file__).resolve().parents[1] / "dist"
-
-
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 @app.get("/index.html", response_class=HTMLResponse, include_in_schema=False)
 def dashboard():
-    html = (DIST / "index.html").read_text(encoding="utf-8")
+    html = (FRONTEND / "index.html").read_text(encoding="utf-8")
     return html.replace("<body>", '<body data-api="true">')
 
 
 # Keep static asset routing after all API routes.
-app.mount("/", StaticFiles(directory=DIST), name="dashboard")
+app.mount("/", StaticFiles(directory=FRONTEND), name="dashboard")

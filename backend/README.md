@@ -22,7 +22,7 @@ For an existing PostgreSQL database skip pgserver and the helper, set PITCHLAB_D
 to a dedicated database connection string in your shell before initializing and starting the API.
 Without a local cluster or URL the API uses the in-memory fallback.
 
-Run offline API tests with `.venv/bin/python -m unittest backend.test_api`.
+Run offline API tests with `.venv/bin/python -m unittest discover -s tests/backend -p test_api.py`.
 
 ## Player and team analytics
 
@@ -35,7 +35,7 @@ Rank by `sort=goals` (default), `shots`, `matches`, `xg`, `xg_per_shot` or
 Conversion is goals divided by shots as a percentage. Rates are null for zero shots.
 Totals use unrounded shot values. Only imported matches count toward the rankings.
 
-Run the read-only PostgreSQL checks with `.venv/bin/python -m unittest backend.test_analytics`.
+Run the read-only PostgreSQL checks with `.venv/bin/python -m unittest discover -s tests/backend -p test_analytics.py`.
 
 ## Bulk import
 

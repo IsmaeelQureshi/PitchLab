@@ -15,7 +15,7 @@ Baseline application revision `fa0e98bd`. The SQL and API tables below document 
 The JavaScript dashboard computes shot probabilities locally. Vercel proxies data requests to FastAPI. Psycopg opens connections to PostgreSQL for queries and match storage. A Python worker pool imports StatsBomb fixtures. Tests below use local Uvicorn and a disposable database. No deployed services were load-tested.
 
 - Apple M1, 8 logical CPUs, 8 GiB RAM, macOS-26.5.2-arm64-arm-64bit.
-- Python 3.12.4, Node v24.24.0, PostgreSQL 16.2. Versions and server configuration in [environment.json](benchmarks/results/environment.json).
+- Python 3.12.4, Node v24.24.0, PostgreSQL 16.2. Versions and server configuration in [environment.json](results/environment.json).
 - 6 PostgreSQL tables, 24 competitions, 80 competition-season pairs and 8 data routes from OpenAPI. Static files, docs and HTML aliases are excluded.
 
 | Table | Verified rows |
@@ -31,7 +31,7 @@ The JavaScript dashboard computes shot probabilities locally. Vercel proxies dat
 
 12 fixed matches from the 2022 World Cup, selected by the largest match IDs at the pinned revision. The timed region covers thread creation, reading raw JSON, parsing, validation, normalization and per-match transactional writes through the real importer. Each run starts with empty tables in a dedicated schema. The clock excludes catalog discovery, fixture metadata upserts, initial download, truncation and result checks. The serial path calls the same function directly. All runs verify the match count and identical ordered shot rows.
 
-Memory mode wraps cached bytes in HTTPX responses. HTTP mode serves the same bytes on loopback with a **synthetic 75 ms wait per file** before transfer. This measures latency hiding under controlled conditions, not public internet performance. Seed 42 shuffles worker counts each round. One warm-up round per mode and five measured rounds. Rates use the median run duration. Raw seconds and rates for every run, including warm-up rep 0, are in [ingest.json](benchmarks/results/ingest.json) and file hashes in [inputs.json](benchmarks/results/inputs.json).
+Memory mode wraps cached bytes in HTTPX responses. HTTP mode serves the same bytes on loopback with a **synthetic 75 ms wait per file** before transfer. This measures latency hiding under controlled conditions, not public internet performance. Seed 42 shuffles worker counts each round. One warm-up round per mode and five measured rounds. Rates use the median run duration. Raw seconds and rates for every run, including warm-up rep 0, are in [ingest.json](results/ingest.json) and file hashes in [inputs.json](results/inputs.json).
 
 | Mode | Workers | Median s | Matches/s | Shots/s | Reduction | Speedup |
 |---|---:|---:|---:|---:|---:|---:|
@@ -76,7 +76,7 @@ The indexed side is a fresh copy using backend/schema.sql. The control uses CREA
 | season | 1.751 | 1.241 | 29.1% | 2.353 | 1.406 | 40.2% |
 | player_filter | 4.828 | 1.351 | 72.0% | 5.121 | 1.463 | 71.4% |
 
-Players and teams rank by goals, 16 rows. Filter searches players for Messi. Page uses player offset 7,500. Match loads the names for match 3869685, shots loads its 30 shot rows, and season retrieves competition 43 / season 106. The player_filter diagnostic selects shots for ID 5503. All other statements come directly from the application. See [sql.json](benchmarks/results/sql.json) and [plans.json](benchmarks/results/plans.json) for SQL, parameters and separate EXPLAIN (ANALYZE, BUFFERS) runs. Plan timings are excluded from the latency samples.
+Players and teams rank by goals, 16 rows. Filter searches players for Messi. Page uses player offset 7,500. Match loads the names for match 3869685, shots loads its 30 shot rows, and season retrieves competition 43 / season 106. The player_filter diagnostic selects shots for ID 5503. All other statements come directly from the application. See [sql.json](results/sql.json) and [plans.json](results/plans.json) for SQL, parameters and separate EXPLAIN (ANALYZE, BUFFERS) runs. Plan timings are excluded from the latency samples.
 
 ### Plan evidence
 
@@ -95,13 +95,13 @@ Players and teams rank by goals, 16 rows. Filter searches players for Messi. Pag
 
 The indexed team plan repeatedly probes shots by player while the heap plan uses a hash join. The indexed name filter also joins shots before narrowing the player set. Selective lookups benefit from indexes, but aggregate rankings can regress.
 
-The [candidate SQL](benchmarks/team.sql) counts home and away fixtures separately from the shot aggregation, retaining zero-shot teams. The original and candidate returned **identical ordered results for 354 teams** on this snapshot. On a fresh indexed copy, the default first 16 rows took **656.07 → 26.70 ms median (95.9% reduction, 24.58×)** and **671.26 → 27.24 ms p95**. One warm-up pair then 20 randomized pairs. See [candidate.json](benchmarks/results/candidate.json). The later backend implementation extends this prototype to all six sorts. See [HTTP results](LEADERBOARD.md).
+The [candidate SQL](team.sql) counts home and away fixtures separately from the shot aggregation, retaining zero-shot teams. The original and candidate returned **identical ordered results for 354 teams** on this snapshot. On a fresh indexed copy, the default first 16 rows took **656.07 → 26.70 ms median (95.9% reduction, 24.58×)** and **671.26 → 27.24 ms p95**. One warm-up pair then 20 randomized pairs. See [candidate.json](results/candidate.json). The later backend implementation extends this prototype to all six sorts. See [HTTP results](LEADERBOARD.md).
 
 ## Probability algorithm
 
 The production goalDistribution function and an independent recursive enumeration calculate the complete goal-count distribution for one team. Enumeration branches on every miss and goal with shared prefix products, taking O(2ⁿ) time and O(n) stack plus output. Dynamic programming updates n+1 bins in place using O(n²) time and O(n) space. This excludes combining two teams and browser rendering.
 
-Seed 42 generates nested input prefixes. Each implementation warms up while doubling batch size until at least 12 ms. Eleven measured batches alternate order. Times are median batch time per call, with results consumed. Every probability bin and total mass must agree within 1e-10. Raw inputs, calls and times in [dp.json](benchmarks/results/dp.json).
+Seed 42 generates nested input prefixes. Each implementation warms up while doubling batch size until at least 12 ms. Eleven measured batches alternate order. Times are median batch time per call, with results consumed. Every probability bin and total mass must agree within 1e-10. Raw inputs, calls and times in [dp.json](results/dp.json).
 
 | Shots | Brute force µs | DP µs | Speedup | Max absolute error |
 |---:|---:|---:|---:|---:|
@@ -116,7 +116,7 @@ Seed 42 generates nested input prefixes. Each implementation warms up while doub
 
 One Uvicorn process on 127.0.0.1, local PostgreSQL, HTTPX keep-alive, external data fetches disabled. Three fresh-process launches to first valid summary response took 459.0, 309.7, 324.7 ms (median **324.7 ms**). Includes Python startup, imports and first response. Database and OS caches were not reset. This is process startup, not cloud wake-up time.
 
-Warm runs reuse the last process. Each endpoint and client count has one warm-up wave then three batches of 16 requests. Each client immediately requests the next item when its previous request finishes. Latencies include JSON decoding and client queueing. Throughput divides completed requests by total batch wall time. Non-200 responses, empty payloads, invalid JSON and HTTP exceptions count as errors. See [api.json](benchmarks/results/api.json).
+Warm runs reuse the last process. Each endpoint and client count has one warm-up wave then three batches of 16 requests. Each client immediately requests the next item when its previous request finishes. Latencies include JSON decoding and client queueing. Throughput divides completed requests by total batch wall time. Non-200 responses, empty payloads, invalid JSON and HTTP exceptions count as errors. See [api.json](results/api.json).
 
 | Route | Clients | Median ms | p95 ms | Requests/s | Error rate |
 |---|---:|---:|---:|---:|---:|
@@ -149,7 +149,7 @@ Warm runs reuse the last process. Each endpoint and client count has one warm-up
 
 ## Tests and coverage
 
-13 Python and 16 JavaScript tests passed, 0 failed. This includes the original 8 Python and 16 JavaScript tests plus 5 Python cases covering catalog fallback, validation, ties, zero shots and team changes. Logs: [python.txt](benchmarks/results/python.txt), [node.txt](benchmarks/results/node.txt), [coverage.json](benchmarks/results/coverage.json).
+13 Python and 16 JavaScript tests passed, 0 failed. This includes the original 8 Python and 16 JavaScript tests plus 5 Python cases covering catalog fallback, validation, ties, zero shots and team changes. Logs: [python.txt](results/python.txt), [node.txt](results/node.txt), [coverage.json](results/coverage.json).
 
 All eight data routes have functional checks. Catalog and season tests mock the upstream fallback. Summary and shots cover the bundled game and error handling. Both rankings and histories run against PostgreSQL, checking totals, ordering, pagination and invalid IDs. Ingestion tests cover team order, invalid teams and coordinate bounds.
 
@@ -163,7 +163,7 @@ All eight data routes have functional checks. Catalog and season tests mock the 
 | backend/statsbomb.py | 65 | 57 | 87.7% |
 | Total | 322 | 193 | 59.9% |
 
-Node line / branch / function coverage among loaded dist modules: 98.96 / 79.00 / 88.64 percent. This includes data fixtures and excludes unloaded app.js and leaders.js. It is not overall frontend coverage. Tests cover probability math, JSON round trips, coordinate conversion, shootout exclusion and catalog retries. Gaps include browser rendering, production routing, migration and full ingestion orchestration. Benchmark execution is outside test coverage.
+Node line / branch / function coverage among loaded frontend modules: 98.96 / 79.00 / 88.64 percent. This includes data fixtures and excludes unloaded app.js and leaders.js. It is not overall frontend coverage. Tests cover probability math, JSON round trips, coordinate conversion, shootout exclusion and catalog retries. Gaps include browser rendering, production routing, migration and full ingestion orchestration. Benchmark execution is outside test coverage.
 
 ## Reproduce
 
