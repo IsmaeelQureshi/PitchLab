@@ -1,3 +1,4 @@
+import {init as initRankings} from './leaders.js';
 import {exportMatch} from './export.js';
 import {expectedGoals,validateShots,summarize} from './analytics.js';
 import {initMatchBrowser} from './match-browser.js';
@@ -145,12 +146,8 @@ function showGame(data){
  sourceMessage=`${[data.competition,data.date].filter(Boolean).join(', ')}`;
  $('team').value='all';$('minute').value=130;$('message').textContent=sourceMessage;render();
 }
-const api = document.body.dataset.api === 'true'
-  || location.hostname.endsWith('.vercel.app');
-const cancelLoad = initMatchBrowser(showGame, api);
-if (api) {
- import('./leaders.js').then(({init}) => init(data => {
-   cancelLoad();
-   showGame(data);
- }));
-}
+const cancelLoad = initMatchBrowser(showGame);
+initRankings(data => {
+  cancelLoad();
+  showGame(data);
+});

@@ -1,4 +1,4 @@
-import {requestJSON} from './match-browser.js';
+import {getCompetitions, requestJSON} from './match-browser.js';
 
 const $ = id => document.getElementById(id);
 const size = 15;
@@ -77,6 +77,7 @@ export function init(showGame) {
   }
   function configure(items){
     catalog=items;
+    league.options[0].text='All competitions';
     const options=new Map(items.map(r=>[r.competition_id,[r.country_name,r.competition_name,r.competition_gender].join(' / ')]));
     for(const [id,name] of [...options].sort((a,b)=>a[1].localeCompare(b[1]))) league.add(new Option(name,id));
   }
@@ -93,7 +94,7 @@ export function init(showGame) {
     kind = name;
     if(!catalog.length && !league.disabled){
       league.disabled=true;
-      requestJSON('/competitions').then(configure).catch(()=>{
+      getCompetitions().then(configure).catch(()=>{
         league.options[0].text='Competition filters unavailable';
       }).finally(()=>league.disabled=false);
     }
