@@ -1,39 +1,59 @@
-# PitchLab
+# ⚽ PitchLab
 
-[Open PitchLab](https://pitch-lab-nu.vercel.app/) · [API reference](https://pitchlab-lxnw.onrender.com/docs) · [Backend setup](backend/README.md)
+*A full-stack soccer analytics dashboard for exploring the chances behind the score*
 
-PitchLab lets you trace a player or team's shooting record down to individual chances. Search the rankings, open a fixture, and select any shot to see who took it, where it came from, and how likely it was to go in.
+Compare players and teams, open a match, and see where each shot came from and how likely it was to go in. PitchLab uses [StatsBomb Open Data](https://github.com/hudl/open-data) to connect season rankings to individual shots.
 
-## Explore a match
+🔗 **[Live Demo](https://pitch-lab-nu.vercel.app/)** · [API Reference](https://pitchlab-lxnw.onrender.com/docs)
 
-Argentina took 20 shots to France’s 10 in the 2022 World Cup final. France created better chances on average, with 0.227 expected goals (xG) per shot against Argentina’s 0.138.
+**Try the 2022 World Cup final.** Move the slider from minute 78 to 80 to see how Mbappé’s two goals brought France level with Argentina.
 
-Open the match report and move the minute slider from **78 to 80** to see how Mbappé’s two goals changed the game. The shot map, score, cumulative xG chart, and probabilities update together. Select a time on the chart to move the slider. Use **Select match** to browse by competition and season.
+---
 
-In **Players** or **Teams**, rank by matches, goals, shots, xG, xG per shot, or conversion rate. Filter by competition and season, sort a column, or check two names to compare their totals. Select a name for match history, then a fixture for its shot map. On phones, use **Rank by** to change the visible metric.
+## 🚀 Key Features
 
-## Data and methods
+- **Shot maps** — Select a shot to see the player, minute, outcome, and expected goals (xG).
+- **Match timeline** — Follow the score and cumulative xG as chances unfold, including extra time.
+- **Player and team rankings** — Filter by competition and season, compare two players or teams, and open their match histories.
+- **Outcome probabilities** — See how often each team would win or draw if the selected shots were replayed independently.
 
-The local PostgreSQL snapshot contains **100,864 shots from 3,961 matches** across 24 competitions, with 9,912 players and 354 teams. Coverage varies by season. Rankings reflect imported matches only.
+Scores exclude penalty shootouts and own goals recorded separately from shots.
 
-PitchLab uses each shot’s StatsBomb xG as its scoring probability. A dynamic programming algorithm calculates the probability of each possible goal total for both teams, then combines the totals to get win, draw, and loss probabilities. These describe replays of the selected chances assuming independent shots. Rebounds and changing tactics can violate that assumption.
+---
 
-The score counts goals recorded as shots, including extra time and in-match penalties. It excludes shootouts and separately recorded own goals. Both teams attack to the right on the map.
+## 🛠 Tech Stack
 
-## Architecture
+**Backend**
+- Python, FastAPI, and Uvicorn for eight REST endpoints
+- PostgreSQL and Psycopg for match storage and rankings
+- HTTPX and six Python worker threads for importing StatsBomb events
 
-- **Frontend** — JavaScript and SVG render the report and recalculate it in the browser. Vercel forwards requests under `/api` to FastAPI on Render.
-- **Backend** — Eight FastAPI endpoints serve the catalog, match data, rankings, and histories. PostgreSQL on Neon stores the data and computes rankings with SQL.
-- **Import pipeline** — A six-worker Python importer downloads StatsBomb events, validates team IDs, and saves each match in one transaction. Interrupted imports resume by skipping stored match IDs.
+**Frontend**
+- HTML, CSS, and JavaScript for the dashboard
+- SVG for interactive shot maps and charts
+- Node.js and GitHub Actions for automated checks
 
-## Performance
+## 🌐 Deployment
 
-- [Team rankings](benchmarks/LEADERBOARD.md) — Aggregating shots by team before joining match totals cut median response time for the default rankings page from **660 ms to 31 ms** (95.3%) in a local single-client benchmark. All 396 comparisons across sorting, search, and pagination passed.
-- [Scoring probabilities](benchmarks/BENCHMARKS.md) — For 22 shots, dynamic programming computed the goal distribution in **0.36 µs** per call locally. Enumerating all 4,194,304 outcomes took 54.85 ms. The probabilities agreed within 10⁻¹⁰.
+[Vercel](https://pitch-lab-nu.vercel.app/) serves the frontend and forwards `/api` requests to FastAPI on Render. Neon hosts PostgreSQL.
 
-## Run locally
+## 📊 Performance
 
-Use Python 3.12 to serve the dashboard and API together.
+The [benchmark dataset](benchmarks/results/environment.json) contains 100,864 shots from 3,961 matches across 24 competitions. Both comparisons use local median timings on an Apple M1.
+
+| Operation | Baseline | Optimized |
+|---|---:|---:|
+| Team rankings, first page, one client | 660 ms | 31 ms |
+| Goal distribution for 22 shots | 54.85 ms | 0.356 µs |
+
+[See how the SQL and dynamic programming benchmarks were run](benchmarks/BENCHMARKS.md)
+
+---
+
+<a id="run-locally"></a>
+## 🖥 Local Development Setup
+
+With Python 3.12 on macOS or Linux, run the following commands.
 
 ```sh
 git clone https://github.com/IsmaeelQureshi/PitchLab.git
@@ -43,23 +63,10 @@ python3 -m venv .venv
 .venv/bin/python -m uvicorn backend.main:app
 ```
 
-Open [PitchLab](http://127.0.0.1:8000/) or the [API docs](http://127.0.0.1:8000/docs). Match analysis works without a database. For rankings and histories, follow the [PostgreSQL and bulk import instructions](backend/README.md).
+Open [PitchLab](http://127.0.0.1:8000/) or the [local API docs](http://127.0.0.1:8000/docs). Match analysis works without a database. For rankings and match histories, [set up PostgreSQL and import matches](backend/README.md).
 
-With Node.js 20 or later, run `npm run build` for JavaScript syntax checks and tests. With the Python environment and database running, use `.venv/bin/python -m unittest discover -s tests/backend` for backend tests.
+Run `npm run build` with Node.js 20+ for frontend checks. With PostgreSQL running, use `.venv/bin/python -m unittest discover -s tests/backend` for backend tests.
 
-<details>
-<summary>Import and export shot data</summary>
+---
 
-**Export JSON** saves all shots in the active match, including hidden shots. **Import JSON** reads a local array of up to 5,000 shots (2 MB). Example file
-
-```json
-[{"x":96,"y":35,"minute":21,"team":"home","player":"A. Morgan","bodyPart":"foot","goal":true,"xg":0.35}]
-```
-
-Use a 105 × 68 m pitch attacking toward (105, 34), minutes 0–130, teams `home` or `away`, and body parts `foot`, `head`, or `other`. Only `xg` is optional. If omitted, PitchLab uses an uncalibrated estimate based on distance, angle, and body part.
-
-</details>
-
-## Credits
-
-Data provided by [StatsBomb Open Data](https://github.com/hudl/open-data). Keep the StatsBomb logo, attribution, and [data license](frontend/assets/statsbomb-license.pdf) when sharing the project. Run `npm run data:refresh` to rebuild the bundled final from its pinned source.
+Data provided by [StatsBomb Open Data](https://github.com/hudl/open-data). Keep the StatsBomb logo, attribution, and [data license](frontend/assets/statsbomb-license.pdf) when sharing the project.
