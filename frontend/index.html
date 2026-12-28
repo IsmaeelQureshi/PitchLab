@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PitchLab — Shot analysis</title>
+<title>PitchLab — Shot Analysis</title>
 <meta name="description" content="Explore soccer shot quality, expected goals, and exact match outcome probabilities.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2350e2cc'/%3E%3Cpath d='M9 24V8h9a6 6 0 010 12h-9' fill='none' stroke='%23151c18' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -35,8 +35,8 @@ PitchLab</a>
 <option value="goals">Goals</option>
 <option value="shots">Shots</option>
 <option value="matches">Matches</option>
-<option value="xg">Expected goals</option>
-<option value="xg_per_shot">xG per shot</option>
+<option value="xg">Expected Goals</option>
+<option value="xg_per_shot">xG per Shot</option>
 <option value="conversion_pct">Conversion</option>
 </select>
 <button class="primary">Search</button>
@@ -59,12 +59,12 @@ PitchLab</a>
 </section>
 <div id="game">
 <div class="top">
-<h1>Match analysis</h1>
+<h1>Match Analysis</h1>
 <div class="actions">
-<details id="files"><summary>Match data</summary><div><label class="button">Import JSON<input id="import" type="file" accept=".json,application/json">
+<details id="files"><summary>Match Data</summary><div><label class="button">Import JSON<input id="import" type="file" accept=".json,application/json">
 </label>
 <button id="export">Export JSON</button></div></details>
-<button class="primary" id="find">Select match</button>
+<button class="primary" id="find">Select Match</button>
 </div>
 </div>
 <dialog id="library" aria-labelledby="browse-title">
@@ -73,7 +73,7 @@ PitchLab</a>
 </form>
 <section class="panel match-browser" aria-labelledby="browse-title">
 
-<h2 id="browse-title">Select match</h2>
+<h2 id="browse-title">Select Match</h2>
 
 <div class="match-controls">
 <label for="competition">Competition<select id="competition" disabled>
@@ -88,14 +88,14 @@ PitchLab</a>
 <option>Choose a season</option>
 </select>
 </label>
-<button id="load-match" class="primary" disabled>Analyze match</button>
+<button id="load-match" class="primary" disabled>Analyze Match</button>
 <button id="retry-catalog" hidden>Retry</button>
 </div>
 <p id="catalog-status" role="status" aria-live="polite">Loading match library…</p>
 </section>
 </dialog>
 <section class="scoreboard" id="fixture">
-<div id="message" role="status" aria-live="polite">FIFA World Cup final, 18 December 2022</div>
+<div id="message" role="status" aria-live="polite">FIFA World Cup Final, 18 December 2022</div>
 <div class="duel">
 <div class="team">
 <div>
@@ -119,7 +119,7 @@ PitchLab</a>
 <section class="panel map-panel">
 <div class="panel-heading">
 <div>
-<h2>Shot map</h2>
+<h2>Shot Map</h2>
 </div>
 <span class="legend">
 <i>
@@ -133,12 +133,12 @@ PitchLab</a>
 <option value="away">France</option>
 </select>
 </label>
-<label>Match time <output id="minute-label">130′</output>
+<label>Match Time <output id="minute-label">130′</output>
 <input id="minute" type="range" min="0" max="130" value="130">
 </label>
 <button id="reset">Reset</button>
 </div>
-<div class="scrub"><button id="earlier" aria-label="Previous minute">−1′</button><button data-minute="45">45′</button><button data-minute="90">90′</button><button data-minute="130">Full time</button><button id="later" aria-label="Next minute">+1′</button></div>
+<div class="scrub"><button id="earlier" aria-label="Previous minute">−1′</button><button data-minute="45">45′</button><button data-minute="90">90′</button><button data-minute="130">Full Time</button><button id="later" aria-label="Next minute">+1′</button></div>
 <div class="pitch-wrap"><output hidden id="tip"></output>
 <svg id="pitch" viewBox="-2 -1 109 70" role="group" aria-label="Interactive shot map. Both teams attack right.">
 <defs>
@@ -169,14 +169,14 @@ M1 0A1 1 0 0 1 0 1M104 0A1 1 0 0 0 105 1M0 67A1 1 0 0 1 1 68M104 68A1 1 0 0 1 10
 </section>
 <aside>
 <section class="panel">
-<h2>Match stats</h2>
+<h2>Match Stats</h2>
 <div id="metrics">
 </div>
 <p id="comparison">
 </p>
 </section>
 <section class="panel probability">
-<h2>Outcome probabilities</h2>
+<h2>Outcome Probabilities</h2>
 <div id="probabilities">
 </div>
 <p>Based on the selected chances.</p>
@@ -184,13 +184,13 @@ M1 0A1 1 0 0 1 0 1M104 0A1 1 0 0 0 105 1M0 67A1 1 0 0 1 1 68M104 68A1 1 0 0 1 10
 </aside>
 </div>
 <section class="panel progression">
-<div class="panel-heading"><h2>xG progression</h2><span id="progress-label"></span></div>
+<div class="panel-heading"><h2>xG Progression</h2><span id="progress-label"></span></div>
 <svg id="progress" role="img" aria-label="Cumulative expected goals by minute"></svg>
 </section>
 <section class="panel events">
 <div class="panel-heading">
 <div>
-<h2>Shot log</h2>
+<h2>Shot Log</h2>
 </div>
 <span id="count">
 </span>

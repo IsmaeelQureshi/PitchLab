@@ -5,7 +5,7 @@ import {initMatchBrowser} from './match-browser.js';
 import {matchData} from './match-data.js';
 let activeMatch=matchData;
 const demo=matchData.shots;
-let sourceMessage='FIFA World Cup final, 18 December 2022';
+let sourceMessage='FIFA World Cup Final, 18 December 2022';
 const $=id=>document.getElementById(id);
 let shots=demo.map(s=>({...s})),selected=null,imported=false;
 let dataVersion=0;
@@ -88,8 +88,8 @@ function render(){
  $('comparison').textContent=list.length
    ? 'xG per shot: '+averages.map((value,i)=>value===null?null:labels[i]+' '+value).filter(Boolean).join(' / ')
    : 'No shots match the current filters.';
- $('minute-label').textContent=$('minute').value===$('minute').max?'Full time':$('minute').value+'′';$('score').textContent=teams.map(t=>t.goals).join('–');$('count').textContent=`${list.length} shots`;
- $('metrics').innerHTML=[['Expected goals',...teams.map(t=>t.xg.toFixed(2))],['Shots',...teams.map(t=>t.shots)],['Goals',...teams.map(t=>t.goals)]].map(([label,a,b])=>`<div class="metric"><div class="metric-top"><strong>${a}</strong><span>${label}</span><strong>${b}</strong></div><div class="bar"><span style="width:${Number(a)+Number(b)?100*Number(a)/(Number(a)+Number(b)):50}%"></span></div></div>`).join('');
+ $('minute-label').textContent=$('minute').value===$('minute').max?'Full Time':$('minute').value+'′';$('score').textContent=teams.map(t=>t.goals).join('–');$('count').textContent=`${list.length} shots`;
+ $('metrics').innerHTML=[['Expected Goals',...teams.map(t=>t.xg.toFixed(2))],['Shots',...teams.map(t=>t.shots)],['Goals',...teams.map(t=>t.goals)]].map(([label,a,b])=>`<div class="metric"><div class="metric-top"><strong>${a}</strong><span>${label}</span><strong>${b}</strong></div><div class="bar"><span style="width:${Number(a)+Number(b)?100*Number(a)/(Number(a)+Number(b)):50}%"></span></div></div>`).join('');
  $('probabilities').innerHTML=`<div class="odds" aria-hidden="true"><i style="width:${100*probabilities.homeWin}%"></i><i style="width:${100*probabilities.draw}%"></i></div>`+[[labels[0],probabilities.homeWin],['Draw',probabilities.draw],[labels[1],probabilities.awayWin]].map(([label,p])=>`<div class="prob-row"><span>${escapeHTML(label)}</span><strong>${(p*100).toFixed(1)}%</strong></div>`).join('');
  $('shots').replaceChildren();$('events').replaceChildren();
  list.forEach(s=>{

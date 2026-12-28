@@ -8,7 +8,7 @@ export function init(showGame) {
   const tabs = $('views').querySelectorAll('button');
 
   const fields = ['matches','goals','shots','xg','xg_per_shot','conversion_pct'];
-  const titles = ['Matches','Goals','Shots','xG','xG / shot','Conversion'];
+  const titles = ['Matches','Goals','Shots','xG','xG / Shot','Conversion'];
   let direction='desc', catalog=[];
   const picks = new Map();
   const league=$('league'), year=$('year');
@@ -26,7 +26,7 @@ export function init(showGame) {
       return;
     }
     const clear=document.createElement('button');
-    clear.textContent='Clear comparison';
+    clear.textContent='Clear Comparison';
     clear.onclick=()=>{picks.clear();comparison();};
     panel.append(clear);
     if(!right) panel.append(left.name+' selected. Choose one more.');
@@ -160,7 +160,7 @@ export function init(showGame) {
     $('compare').hidden=true;
     $('scope-label').textContent=[league.selectedOptions[0].text,year.selectedOptions[0].text].join(' / ');
     $('back-list').hidden = !selected;
-    $('list-title').textContent = selected?.name ?? (kind === 'players' ? 'Player rankings' : 'Team rankings');
+    $('list-title').textContent = selected?.name ?? (kind === 'players' ? 'Player Rankings' : 'Team Rankings');
     $('list-status').textContent = 'Loading…';
     $('leaders').scrollIntoView({block:'nearest'});
     $('results').replaceChildren();
