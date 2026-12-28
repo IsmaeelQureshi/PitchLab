@@ -4,7 +4,7 @@
 
 Compare players and teams, open a match, and see where each shot came from and how likely it was to go in. PitchLab uses StatsBomb Open Data to connect season rankings to individual shots.
 
-🔗 **[Live Demo](https://pitch-lab-nu.vercel.app/)**
+🔗 **[Live Site](https://pitch-lab-nu.vercel.app/)**
 
 **Try the 2022 World Cup final.** Move the slider from minute 78 to 80 to see how Mbappé’s two goals brought France level with Argentina.
 
