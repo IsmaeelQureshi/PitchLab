@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!backend/schema.sql
+!frontend/
+!frontend/*.js
+!frontend/*.html
+!frontend/*.css
+!frontend/assets/
+!frontend/assets/*.pdf
+!frontend/assets/*.png

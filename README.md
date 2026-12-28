@@ -38,7 +38,11 @@ The benchmark dataset contains 100,864 shots from 3,961 matches across 24 compet
 
 ## 🖥 Local Development Setup
 
-Clone the repository, then run these commands from the project root with Python 3.12 on macOS or Linux.
+**With Docker Desktop** run `docker compose up --build --wait` from the project root, then open `http://127.0.0.1:8000`. This starts FastAPI and a separate local PostgreSQL database. The World Cup final is bundled. Rankings start empty until you load matches from the catalog.
+
+Use `docker compose down` to stop the services and keep imported matches. To import the full dataset (several GB of downloads), run `docker compose exec app python -m backend.ingest` while the services are running.
+
+**Without Docker** run these commands from the project root with Python 3.12 on macOS or Linux.
 
 ```sh
 python3 -m venv .venv
