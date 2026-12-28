@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {adaptMatch} from '../scripts/statsbomb-adapter.mjs';
+import {adaptMatch} from '../dist/statsbomb.js';
 import {matchData} from '../dist/match-data.js';
 import {expectedGoals,summarize,validateShots} from '../dist/analytics.js';
 test('World Cup final has 30 shots and a 3–3 score excluding shootout',()=>{const s=summarize(matchData.shots);assert.deepEqual(s.teams.map(t=>[t.shots,t.goals]),[[20,3],[10,3]]);assert.ok(Math.abs(s.teams[0].xg-2.758305926)<1e-8);assert.ok(Math.abs(s.teams[1].xg-2.272617949)<1e-8);});

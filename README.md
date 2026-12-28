@@ -33,17 +33,19 @@ The score counts goals recorded as shots, including extra time and in-match pena
 
 ## Run locally
 
-With Node.js 20 or later, run the standalone match explorer without installing npm dependencies.
+Use Python 3.12 to serve the dashboard and API together.
 
 ```sh
 git clone https://github.com/IsmaeelQureshi/PitchLab.git
 cd PitchLab
-npm start
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m uvicorn backend.main:app
 ```
 
-Open [localhost:4173](http://127.0.0.1:4173/). For rankings and histories, follow the [FastAPI, PostgreSQL, and bulk import instructions](backend/README.md).
+Open [PitchLab](http://127.0.0.1:8000/) or the [API docs](http://127.0.0.1:8000/docs). Match analysis works without a database. For rankings and histories, follow the [PostgreSQL and bulk import instructions](backend/README.md).
 
-Run `npm run build` for JavaScript syntax checks and tests. With the Python environment and database running, use `.venv/bin/python -m unittest discover -s backend` for backend tests.
+With Node.js 20 or later, run `npm run build` for JavaScript syntax checks and tests. With the Python environment and database running, use `.venv/bin/python -m unittest discover -s backend` for backend tests.
 
 <details>
 <summary>Import and export shot data</summary>

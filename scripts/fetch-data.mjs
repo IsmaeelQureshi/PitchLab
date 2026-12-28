@@ -1,5 +1,5 @@
 import {writeFile} from 'node:fs/promises';
-import {adaptMatch} from './statsbomb-adapter.mjs';
+import {adaptMatch} from '../dist/statsbomb.js';
 const revision='4b73468fc5b0f1950f9f66fada70ad3a4f9327cb';
 const base=`https://raw.githubusercontent.com/hudl/open-data/${revision}`;
 async function get(path){const r=await fetch(`${base}/${path}`);if(!r.ok)throw Error(`Download failed: ${r.status}`);return r.json();}
