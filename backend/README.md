@@ -1,6 +1,6 @@
 # PostgreSQL setup
 
-For rankings and match histories, [create the Python environment](../README.md#run-locally), then run these commands from the project root.
+For rankings and match histories, create the Python environment, then run these commands from the project root.
 
 ```sh
 unset PITCHLAB_DATABASE_URL
